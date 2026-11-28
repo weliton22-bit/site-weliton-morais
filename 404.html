@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Dr. Weliton Morais</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  // Qualquer endereco antigo ou com erro de digitacao que mencione salario-maternidade vai para a pagina do anuncio
+  (function () {
+    var base = '%BASE_URL%';
+    var p = location.pathname.toLowerCase();
+    if (p.indexOf('salario-maternidade') !== -1 || p.indexOf('maternidade') !== -1) {
+      location.replace(base + 'salario-maternidade/' + location.search);
+    }
+  })();
+</script>
+<link rel="stylesheet" href="/src/landing.css">
+</head>
+<body>
+<main class="texto">
+  <div class="wrap estreito">
+    <h1>Página não encontrada</h1>
+    <p>O endereço que você abriu não existe ou mudou de lugar.</p>
+    <p style="margin-top:20px"><a class="btn" href="%BASE_URL%salario-maternidade/">Ver a página sobre salário-maternidade</a></p>
+    <p style="margin-top:16px"><a href="%BASE_URL%">Ir para o site do escritório</a></p>
+  </div>
+</main>
+</body>
+</html>

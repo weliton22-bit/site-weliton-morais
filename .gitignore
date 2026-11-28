@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Chaves e segredos: nunca vao para o GitHub
+.env*
+!.env.example
+
+# Arquivos do Google AI Studio e copias antigas
+.aistudio/
+_arquivo-antigo/
+
+# Configuracoes locais do Claude Code
+.claude/settings.local.json
+
+# Capturas de tela para aprovacao
+previa/
+
+# Copia da foto (a usada fica em assets-src/)
+minha foto.jpeg
