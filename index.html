@@ -1483,9 +1483,6 @@
       var DEFAULT_TITLE = 'Dr. Weliton Morais | Advocacia Previdenciária e Salário-Maternidade';
       var DEFAULT_DESCRIPTION =
         'Advogado previdenciarista Weliton Morais, OAB/MA 29.012: salário-maternidade, BPC/LOAS, auxílio-doença e aposentadorias. Atendimento online em todo o Brasil.';
-      var ADS_MATERNIDADE_TITLE = 'Salário-maternidade negado ou parado no INSS? | Dr. Weliton Morais';
-      var ADS_MATERNIDADE_DESCRIPTION =
-        'Análise do seu caso de salário-maternidade pelo advogado previdenciarista Dr. Weliton Morais, OAB/MA 29.012. Atendimento online em todo o Brasil.';
 
       // Catálogo completo das 6 subpáginas de benefícios previdenciários
       var BENEFITS_DATA = {
@@ -1825,26 +1822,9 @@
           if (metaDescriptionEl) metaDescriptionEl.setAttribute('content', DEFAULT_DESCRIPTION);
         }
 
-        function showAdsMaternidadeView(updateHash) {
+        // A pagina do anuncio agora e propria (salario-maternidade/): links antigos so redirecionam
+        function showAdsMaternidadeView() {
           window.location.href = 'salario-maternidade/';
-          if (!adsMaternidadeView) return;
-          closeMobileMenu();
-          document.documentElement.classList.add('ads-maternidade-active');
-          if (homeView) homeView.classList.add('hidden');
-          if (benefitView) benefitView.classList.add('hidden');
-          if (thankYouView) thankYouView.classList.add('hidden');
-          adsMaternidadeView.classList.remove('hidden');
-          document.title = ADS_MATERNIDADE_TITLE;
-          if (metaDescriptionEl) metaDescriptionEl.setAttribute('content', ADS_MATERNIDADE_DESCRIPTION);
-          if (updateHash) {
-            if (window.history && typeof window.history.pushState === 'function') {
-              window.history.pushState({ view: 'ads-maternidade' }, '', '#anuncio-maternidade');
-            } else {
-              window.location.hash = 'anuncio-maternidade';
-            }
-          }
-          pushPageViewEvent('anuncio_salario_maternidade', 'landing_salario_maternidade');
-          scrollToTopInstant();
         }
 
         function closeMobileMenu() {

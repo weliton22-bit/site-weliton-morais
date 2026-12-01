@@ -222,6 +222,8 @@ section.alt { background: var(--superficie); }
 .final .btn { margin-top: 24px; }
 .final .aviso { font-size: .92rem; color: #e2cfdc; }
 .final a:focus-visible { outline-color: #fff; }
+/* Sobre o ameixa escuro do rodapé e do aviso de cookies a moldura sálvia fica fraca: usa branco */
+.rodape a:focus-visible, .cookies a:focus-visible, .cookies button:focus-visible { outline-color: #fff; }
 
 /* Rodapé */
 .rodape { background: var(--ameixa-escura); color: #e9dce5; padding: 36px 0; font-size: .92rem; line-height: 1.55; }

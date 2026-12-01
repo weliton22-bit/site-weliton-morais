@@ -144,7 +144,20 @@ if (html.institucional) {
   ok(/"@type":"Country","name":"Brasil"/.test(a), 'institucional: areaServed deve ser {"@type":"Country","name":"Brasil"}');
   const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   ok(desc.length >= 120 && desc.length <= 160, `institucional: description com ${desc.length} caracteres (120 a 160)`);
+  ok(!h.includes('ADS_MATERNIDADE_DESCRIPTION'), 'institucional: texto antigo ADS_MATERNIDADE_DESCRIPTION (sem uso) ainda no codigo');
 }
+
+// Foco visivel tambem sobre o fundo ameixa escuro (cookies e rodape): moldura branca
+if (html.anuncio)
+  ok(/\.rodape a:focus-visible[^{]*\{\s*outline-color:\s*#fff/.test(cssDa(html.anuncio)), 'anuncio: foco no rodape/cookies deve ter moldura branca');
+
+// Icone da aba leve e com as cores novas
+const ico = path.join(DIST, 'favicon.ico');
+ok(fs.existsSync(ico) && fs.statSync(ico).size < 10240, `favicon.ico com ${fs.existsSync(ico) ? fs.statSync(ico).size : 0} bytes (max 10 KB)`);
+ok(!/#064E3B|#FBBF24/i.test(ler(path.join(DIST, 'favicon.svg'))), 'favicon.svg ainda com as cores antigas (verde/dourado)');
+
+// A publicacao agora e so pela Vercel
+ok(!fs.existsSync('.github/workflows/deploy.yml'), 'ainda existe .github/workflows/deploy.yml (GitHub Pages)');
 
 // SEO tecnico
 const sitemap = ler(path.join(DIST, 'sitemap.xml'));
