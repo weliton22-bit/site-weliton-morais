@@ -69,6 +69,7 @@ function textosAnuncio() {
     'Como funciona o atendimento',
     'Quem vai cuidar do seu caso',
     'Perguntas frequentes',
+    'O benefício em poucas palavras',
   ];
   for (let linha of corpo.split(/\r?\n/)) {
     linha = linha.trim();
@@ -78,7 +79,9 @@ function textosAnuncio() {
       .replace(/^\d+\.\s+/, '')
       .replace(/^\*\*(Título|Subtítulo|Botão|Aviso):\*\*\s*/, '')
       .replace(/^Botão:\s*/, '')
-      .replace(/\*\*/g, '');
+      .replace(/\*\*/g, '')
+      // notas de controle no arquivo, ex.: "(aprovado em 01/12/2026)", nao aparecem na pagina
+      .replace(/\s*\((aprovado|lista montada|montado)[^)]*\)\s*$/, '');
     for (const parte of linha.split(/ — | · /)) if (parte.trim()) frases.push(norm(parte));
   }
   return frases;
@@ -121,6 +124,10 @@ if (html.anuncio) {
   for (const frase of textosAnuncio()) ok(t.includes(frase), `anuncio: texto aprovado ausente: "${frase.slice(0, 70)}"`);
   // A barra fixa tem altura variavel (texto em 2 linhas, area segura do iPhone): o JS mede e o CSS usa
   ok(h.includes("setProperty('--barra-h'") && /bottom:\s*calc\(var\(--barra-h/.test(h),'anuncio: aviso de cookies precisa ficar acima da altura real da barra (--barra-h)');
+  // No celular a foto grande do topo nao e baixada (o cabecalho ja mostra o retrato pequeno)
+  const fotoTopo = (h.match(/<figure class="arco[^"]*"[\s\S]*?<\/figure>/) || [''])[0];
+  ok(/<source media="\(max-width: 899px\)" srcset="data:image\/gif/.test(fotoTopo), 'anuncio: foto grande do topo nao deve ser baixada no celular');
+  ok(h.includes('class="resumo"') && h.includes('class="quem-direito"') && h.includes('class="documentos"'), 'anuncio: faltam as secoes resumo, quem-direito ou documentos');
   ok(h.includes('class="linha-tempo"'), 'anuncio: falta a linha do tempo (class="linha-tempo")');
   ok(!/todo o Brasil/i.test(t), 'anuncio: nao deve dizer "todo o Brasil"');
   const a = areas(ldjson(h, 'anuncio'));

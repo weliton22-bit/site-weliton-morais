@@ -108,8 +108,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </a>
         <p class="aviso">Cada caso é diferente e nenhum resultado pode ser prometido. Primeiro eu avalio, depois você decide.</p>
       </div>
-      <figure class="arco">
+      <figure class="arco arco-topo">
         <picture>
+          <!-- No celular a foto grande nao e baixada: o cabecalho ja mostra o retrato com nome e OAB -->
+          <source media="(max-width: 899px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
           <source type="image/avif" srcset="/img/weliton-retrato-480.avif 480w, /img/weliton-retrato-640.avif 640w, /img/weliton-retrato-800.avif 800w" sizes="(min-width: 900px) 340px, 300px">
           <source type="image/webp" srcset="/img/weliton-retrato-480.webp 480w, /img/weliton-retrato-640.webp 640w, /img/weliton-retrato-800.webp 800w" sizes="(min-width: 900px) 340px, 300px">
           <img src="/img/weliton-retrato-640.jpg" alt="Dr. Weliton Morais, advogado previdenciarista" width="640" height="800" fetchpriority="high" decoding="async">
@@ -143,6 +145,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section class="bloco alt">
     <div class="wrap">
+      <h2>O benefício em poucas palavras</h2>
+      <dl class="resumo">
+        <div><dt>120 dias</dt><dd>O benefício é pago por 120 dias, também em caso de adoção.</dd></div>
+        <div><dt>Valor</dt><dd>O valor depende de como você contribuía. Na análise eu calculo o seu.</dd></div>
+        <div><dt>Sem carência</dt><dd>Desde 2024, não é mais exigida carência de 10 contribuições para contribuinte individual, facultativa ou segurada especial.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <h2>Quem pode pedir o salário-maternidade?</h2>
+      <ul class="quem-direito">
+        <li><h3>Empregadas</h3></li>
+        <li><h3>Desempregadas no período de graça</h3></li>
+        <li><h3>Autônomas e MEI</h3><p>Para a facultativa, a autônoma e a MEI, uma única contribuição paga em dia antes do parto ou da adoção já pode ser suficiente.</p></li>
+        <li><h3>Facultativas (como donas de casa e estudantes)</h3></li>
+        <li><h3>Trabalhadoras rurais</h3><p>A trabalhadora rural (segurada especial) não precisa contribuir: ela comprova a atividade no campo.</p></li>
+      </ul>
+      <p class="nota-lista">Em todos os casos, o direito só se confirma na análise individual do CNIS e dos documentos.</p>
+    </div>
+  </section>
+
+  <section class="bloco alt">
+    <div class="wrap">
       <h2>As duas dúvidas que mais ouço</h2>
       <p class="lead">Quase toda mãe que me procura chega com uma destas preocupações.</p>
       <div class="duas">
@@ -167,6 +194,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><h3>Eu analiso o seu caso</h3><p>Avalio o CNIS e os documentos para verificar os requisitos e definir a melhor via, administrativa ou judicial.</p></li>
         <li><h3>Acompanho até o fim</h3><p>Cuido dos prazos e das exigências e te mantenho informada a cada andamento.</p></li>
       </ol>
+      <div class="documentos">
+        <h3>Quais documentos preciso para a primeira conversa?</h3>
+        <ul class="lista">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Documento com foto</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Certidão de nascimento do bebê (ou documento do parto)</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>CNIS, que você baixa no aplicativo Meu INSS</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Carta de indeferimento, se tiver</span></li>
+        </ul>
+        <p class="lead">Se faltar algo, eu te oriento.</p>
+      </div>
       <div class="chamou">
         <svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg>
         <div>
@@ -186,8 +223,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap perfil">
       <figure class="arco">
         <picture>
-          <source type="image/avif" srcset="/img/weliton-retrato-320.avif 320w, /img/weliton-retrato-640.avif 640w" sizes="260px">
-          <source type="image/webp" srcset="/img/weliton-retrato-320.webp 320w, /img/weliton-retrato-640.webp 640w" sizes="260px">
+          <source type="image/avif" srcset="/img/weliton-retrato-320.avif 320w, /img/weliton-retrato-640.avif 640w" sizes="(min-width: 800px) 240px, 120px">
+          <source type="image/webp" srcset="/img/weliton-retrato-320.webp 320w, /img/weliton-retrato-640.webp 640w" sizes="(min-width: 800px) 240px, 120px">
           <img src="/img/weliton-retrato-640.jpg" alt="Dr. Weliton Morais em seu escritório" width="640" height="800" loading="lazy" decoding="async">
         </picture>
         <figcaption><strong>Dr. Weliton Morais</strong><br>OAB/MA 29.012</figcaption>

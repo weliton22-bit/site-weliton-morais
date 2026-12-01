@@ -40,6 +40,23 @@ Base para o novo design: reaproveitar estes textos como estão.
 
 Se você se encaixa em algum desses pontos, vale conversar antes de qualquer nova tentativa.
 
+## 3a. O benefício em poucas palavras (aprovado em 01/12/2026)
+
+- 120 dias — O benefício é pago por 120 dias, também em caso de adoção.
+- Valor — O valor depende de como você contribuía. Na análise eu calculo o seu.
+- Sem carência — Desde 2024, não é mais exigida carência de 10 contribuições para contribuinte individual, facultativa ou segurada especial.
+
+## 3b. Quem pode pedir o salário-maternidade? (montado com o texto já aprovado da FAQ, 01/12/2026)
+
+- Empregadas
+- Desempregadas no período de graça
+- Autônomas e MEI
+- Facultativas (como donas de casa e estudantes)
+- Trabalhadoras rurais
+- Para a facultativa, a autônoma e a MEI, uma única contribuição paga em dia antes do parto ou da adoção já pode ser suficiente.
+- A trabalhadora rural (segurada especial) não precisa contribuir: ela comprova a atividade no campo.
+- Em todos os casos, o direito só se confirma na análise individual do CNIS e dos documentos.
+
 ## 4. As duas dúvidas que mais ouço
 
 Quase toda mãe que me procura chega com uma destas preocupações.
@@ -57,6 +74,13 @@ Tudo online, sem você precisar sair de casa.
 1. **Você me conta a situação** — Pelo WhatsApp, em poucas palavras: quando o bebê nasceu, como você contribuía e o que o INSS respondeu.
 2. **Eu analiso o seu caso** — Avalio o CNIS e os documentos para verificar os requisitos e definir a melhor via, administrativa ou judicial.
 3. **Acompanho até o fim** — Cuido dos prazos e das exigências e te mantenho informada a cada andamento.
+
+**Quais documentos preciso para a primeira conversa?** (lista montada com o texto já aprovado da FAQ, 01/12/2026)
+- Documento com foto
+- Certidão de nascimento do bebê (ou documento do parto)
+- CNIS, que você baixa no aplicativo Meu INSS
+- Carta de indeferimento, se tiver
+- Se faltar algo, eu te oriento.
 
 **O que acontece quando você me chama**
 Envie sua mensagem agora. Eu respondo pessoalmente, o quanto antes. Para começar, basta me dizer quando o bebê nasceu, como você contribuía e o que o INSS respondeu.

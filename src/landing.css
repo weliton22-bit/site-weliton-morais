@@ -123,7 +123,7 @@ img { max-width: 100%; display: block; }
 /* Foto em arco */
 .arco { margin: 0 auto; width: min(100%, 340px); }
 .arco picture, .arco > img { display: block; }
-.arco img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 999px 999px 18px 18px; border: 6px solid #fff; background: var(--linha); }
+.arco img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 999px 999px 18px 18px; border: 6px solid #fff; background: var(--linha); }
 .arco figcaption { margin-top: 10px; text-align: center; font-size: .88rem; color: var(--suave); }
 
 /* Faixa de confiança */
@@ -167,10 +167,43 @@ section.alt { background: var(--superficie); }
 .cta-meio { margin-top: 26px; }
 @media (max-width: 599px) { .cta-meio .btn { width: 100%; } }
 
-/* Quem vai cuidar do seu caso */
-.perfil { display: grid; gap: 30px; align-items: center; }
-.perfil h2 { margin-bottom: 14px; }
-@media (min-width: 800px) { .perfil { grid-template-columns: 300px 1fr; gap: 56px; } }
+/* No celular a foto grande do topo sai: o cabeçalho já mostra retrato, nome e OAB */
+@media (max-width: 899px) { .arco-topo { display: none; } }
+
+/* O benefício em poucas palavras */
+.resumo { margin: 24px 0 0; display: grid; gap: 12px; }
+.resumo > div { background: var(--fundo); border-radius: var(--raio); padding: 18px 20px; }
+.resumo dt { font: 400 1.6rem/1.1 var(--serif); color: var(--ameixa); }
+.resumo dd { margin: 8px 0 0; }
+@media (min-width: 760px) { .resumo { grid-template-columns: repeat(3, 1fr); } }
+
+/* Quem pode pedir */
+.quem-direito { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.quem-direito li { background: var(--superficie); border-radius: 14px; padding: 14px 16px; border-left: 4px solid var(--salvia); }
+.quem-direito h3 { font-size: 1.1rem; }
+.quem-direito p { margin-top: 6px; font-size: .96rem; color: var(--suave); }
+@media (min-width: 640px) { .quem-direito { grid-template-columns: 1fr 1fr; } }
+
+/* Documentos da primeira conversa */
+.documentos { margin-top: 32px; background: var(--superficie); border-radius: var(--raio); padding: 20px; }
+.documentos .lista { margin-top: 14px; }
+.documentos .lead { margin-top: 14px; }
+
+/* Quem vai cuidar do seu caso: foto pequena ao lado do título */
+.perfil { display: grid; grid-template-columns: 112px 1fr; gap: 16px 18px; align-items: center; }
+.perfil > div { display: contents; }
+.perfil figure { grid-column: 1; grid-row: 1; width: 100%; }
+.perfil figure img { border-width: 4px; }
+.perfil figcaption { display: none; }
+.perfil h2 { grid-column: 2; grid-row: 1; }
+.perfil p { grid-column: 1 / -1; }
+@media (min-width: 800px) {
+  .perfil { grid-template-columns: 220px 1fr; gap: 14px 48px; }
+  .perfil figure { grid-row: 1 / span 2; align-self: start; }
+  .perfil figcaption { display: block; }
+  .perfil h2 { align-self: end; }
+  .perfil p { grid-column: 2; align-self: start; }
+}
 
 /* Perguntas frequentes */
 .faq { margin-top: 24px; display: grid; gap: 10px; }
