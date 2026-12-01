@@ -281,6 +281,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var final = document.querySelector('.final');
   var finalNaTela = false;
   var mostrou = false;
+  // Altura real da barra (botao em 2 linhas, area segura do iPhone) para o aviso de cookies e o rodape ficarem acima dela
+  function medirBarra() {
+    document.documentElement.style.setProperty('--barra-h', barra.offsetHeight + 'px');
+  }
+  medirBarra();
+  window.addEventListener('resize', medirBarra);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { finalNaTela = e[0].isIntersecting; onScroll(); }).observe(final);
   }

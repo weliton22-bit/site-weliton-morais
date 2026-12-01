@@ -197,7 +197,7 @@ section.alt { background: var(--superficie); }
 .rodape a { color: #fff; }
 .rodape .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
 .rodape .legal { margin-top: 14px; font-size: .85rem; color: #cdb8c7; }
-body.tem-barra .rodape { padding-bottom: 104px; }
+body.tem-barra .rodape { padding-bottom: calc(var(--barra-h, 110px) + 16px); }
 
 /* Barra fixa do WhatsApp (celular) */
 .barra {
@@ -221,7 +221,8 @@ body.tem-barra .rodape { padding-bottom: 104px; }
 .cookies[hidden] { display: none; }
 .cookies a { color: #fff; }
 .cookies button { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; font: 700 .9rem var(--sans); cursor: pointer; }
-body.barra-on .cookies { bottom: 92px; }
+/* --barra-h = altura real da barra, medida no JS (inclui a área segura do iPhone) */
+body.barra-on .cookies { bottom: calc(var(--barra-h, 110px) + 8px); }
 @media (min-width: 900px) { body.barra-on .cookies { bottom: 12px; } }
 
 /* Páginas de texto (privacidade, 404) */

@@ -113,6 +113,8 @@ if (html.anuncio) {
   for (const local of ['cabecalho', 'topo', 'meio', 'final', 'barra_fixa'])
     ok(h.includes(`data-local="${local}"`), `anuncio: falta botao data-local="${local}"`);
   for (const frase of textosAnuncio()) ok(t.includes(frase), `anuncio: texto aprovado ausente: "${frase.slice(0, 70)}"`);
+  // A barra fixa tem altura variavel (texto em 2 linhas, area segura do iPhone): o JS mede e o CSS usa
+  ok(h.includes("setProperty('--barra-h'") && /bottom:\s*calc\(var\(--barra-h/.test(h),'anuncio: aviso de cookies precisa ficar acima da altura real da barra (--barra-h)');
   ok(h.includes('class="linha-tempo"'), 'anuncio: falta a linha do tempo (class="linha-tempo")');
   ok(!/todo o Brasil/i.test(t), 'anuncio: nao deve dizer "todo o Brasil"');
   const a = areas(ldjson(h, 'anuncio'));
