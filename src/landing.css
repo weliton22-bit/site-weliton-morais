@@ -229,7 +229,7 @@ body.barra-on .cookies { bottom: 92px; }
 .texto h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); margin-top: 10px; }
 .texto h2 { font-size: 1.35rem; margin-top: 34px; margin-bottom: 8px; }
 .texto p, .texto li { color: var(--texto); }
-.texto p + p { margin-top: 12px; }
+.texto p + p, .texto h1 + p { margin-top: 12px; }
 .texto ul { margin: 10px 0 12px; padding-left: 22px; }
 .texto .data { margin-top: 8px; color: var(--suave); font-size: .92rem; }
 .voltar { font-weight: 600; text-decoration: none; }
