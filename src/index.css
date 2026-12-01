@@ -2,45 +2,87 @@
 
 /* Fontes auto-hospedadas (somente os pesos usados) */
 @font-face {
-  font-family: 'Fraunces';
-  src: url('/fonts/fraunces-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+  font-family: 'Young Serif';
+  src: url('/fonts/young-serif-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-600-normal.woff2') format('woff2');
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-latin-600-normal.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
-/* Identidade visual: verde-esmeralda + dourado em detalhes, fundo off-white quente */
+/* Identidade visual "Linha do tempo", tom neutro do institucional:
+   ameixa + sálvia sobre branco-gelo. */
 @theme {
-  --color-canvas: #FAF7F0;
-  --color-emeraldDeep: #0F3F2C;
-  --color-emeraldRich: #155238;
-  --color-navyDeep: #0C3324;
-  --color-goldMatte: #C9A24B;
-  --color-goldText: #7D5F17;
-  --color-ink: #1C2721;
-  --color-inkMuted: #4A5850;
-  --color-whatsapp: #1D7A45;
-  --color-whatsappHover: #17663A;
+  --color-fundo: #F7F6F4;
+  --color-ameixa: #4A2545;
+  --color-ameixaClara: #5C3157;
+  --color-ameixaEscura: #3A1C36;
+  --color-salvia: #6E8B74;
+  --color-salviaEscura: #4F6A55;
+  --color-texto: #2A1E28;
+  --color-suave: #5F5A5E;
+  --color-zap: #1A7F4B;
+  --color-zapEscuro: #146A3E;
 
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* As classes emerald-* e amber-* que ainda existem no HTML passam a usar
+     tons de ameixa e sálvia, para tudo seguir a mesma paleta. */
+  --color-emerald-50: #F5EEF3;
+  --color-emerald-100: #EBDDE7;
+  --color-emerald-200: #D8BFD1;
+  --color-emerald-300: #BE98B4;
+  --color-emerald-400: #9C6C90;
+  --color-emerald-900: #3A1C36;
+  --color-emerald-950: #2C1529;
+  --color-amber-50: #EEF3EF;
+  --color-amber-200: #C9D6CC;
+  --color-amber-300: #A9BEAE;
+  --color-amber-400: #6E8B74;
 
-  --shadow-card: 0 1px 2px rgba(12, 51, 36, 0.04), 0 8px 24px -12px rgba(12, 51, 36, 0.08);
-  --shadow-cardHover: 0 4px 12px rgba(12, 51, 36, 0.06), 0 14px 32px -12px rgba(15, 63, 44, 0.14);
-  --shadow-cta: 0 6px 18px -6px rgba(29, 122, 69, 0.42);
-  --shadow-float: 0 10px 28px -6px rgba(12, 51, 36, 0.24);
+  --font-serif: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(42, 30, 40, 0.04), 0 8px 24px -12px rgba(42, 30, 40, 0.10);
+  --shadow-cardHover: 0 4px 12px rgba(42, 30, 40, 0.06), 0 14px 32px -12px rgba(74, 37, 69, 0.16);
+  --shadow-cta: 0 8px 20px -10px rgba(26, 127, 75, 0.7);
+  --shadow-float: 0 10px 28px -6px rgba(42, 30, 40, 0.28);
+}
+
+/* Foto em arco (topo arredondado, base levemente arredondada, borda branca) */
+.arco-foto {
+  border-radius: 999px 999px 18px 18px;
+  border: 6px solid #fff;
+  overflow: hidden;
+  background: #E4E1E3;
+}
+
+/* Linha que liga as etapas do "Como funciona" */
+.linha-etapas::before {
+  content: "";
+  position: absolute;
+  left: 19px; top: 20px; bottom: 20px;
+  width: 2px;
+  background: var(--color-salvia);
+}
+@media (min-width: 768px) {
+  .linha-etapas::before { left: 20px; right: 20px; top: 19px; bottom: auto; width: auto; height: 2px; }
 }
