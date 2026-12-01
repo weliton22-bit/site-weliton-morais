@@ -9,7 +9,7 @@ const BASE = '/site-weliton-morais/';
 const DIST = 'dist';
 
 if (!process.argv.includes('--no-build')) {
-  const r = spawnSync('npx', ['vite', 'build'], {
+  const r = spawnSync('npx vite build', {
     shell: true,
     stdio: ['ignore', 'ignore', 'inherit'],
     env: {...process.env, BASE_PATH: BASE},
