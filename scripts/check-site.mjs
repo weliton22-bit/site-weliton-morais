@@ -1,18 +1,23 @@
 // Verificacao do site depois do build (o "teste" do projeto).
-// Uso: npm run check            (faz o build com BASE_PATH e verifica)
+// Uso: npm run check            (build como no GitHub Pages: /site-weliton-morais/)
+//      npm run check:vercel     (build como na Vercel: raiz do dominio)
 //      node scripts/check-site.mjs --no-build
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 
-const BASE = '/site-weliton-morais/';
+const VERCEL = process.argv.includes('--vercel');
+const BASE = VERCEL ? '/' : '/site-weliton-morais/';
+// Endereco publico esperado em canonical, sitemap e robots
+const SITE = VERCEL ? 'https://exemplo-teste.vercel.app' : 'https://weliton22-bit.github.io/site-weliton-morais';
+const ENV_BUILD = VERCEL ? {VERCEL_PROJECT_PRODUCTION_URL: 'exemplo-teste.vercel.app'} : {};
 const DIST = 'dist';
 
 if (!process.argv.includes('--no-build')) {
   const r = spawnSync('npx vite build', {
     shell: true,
     stdio: ['ignore', 'ignore', 'inherit'],
-    env: {...process.env, BASE_PATH: BASE},
+    env: {...process.env, BASE_PATH: BASE, ...ENV_BUILD},
   });
   if (r.status !== 0) {
     console.error('Build falhou');
@@ -101,7 +106,8 @@ for (const [nome, arq] of Object.entries(paginas)) {
   for (const proibido of ['fonts.googleapis', 'Fraunces', "'Inter'", '10 minutos'])
     ok(!(h + css).includes(proibido), `${nome}: contem "${proibido}"`);
   ok(/Young Serif/.test(h + css), `${nome}: fonte Young Serif nao usada`);
-  ok(!/["'\s,(]\/(img|fonts)\//.test(h + css), `${nome}: caminho /img ou /fonts sem o prefixo ${BASE}`);
+  // Na Vercel o site fica na raiz, entao /img e /fonts sao o caminho certo
+  if (!VERCEL) ok(!/["'\s,(]\/(img|fonts)\//.test(h + css),`${nome}: caminho /img ou /fonts sem o prefixo ${BASE}`);
   for (const img of h.match(/<img\b[^>]*fetchpriority="high"[^>]*>/g) || [])
     ok(!/loading="lazy"/.test(img), `${nome}: imagem principal com loading="lazy"`);
 }
@@ -134,8 +140,12 @@ if (html.institucional) {
 }
 
 // SEO tecnico
-ok(fs.existsSync(path.join(DIST, 'sitemap.xml')), 'falta dist/sitemap.xml');
-ok(/Sitemap:/.test(ler(path.join(DIST, 'robots.txt'))), 'falta dist/robots.txt com Sitemap:');
+const sitemap = ler(path.join(DIST, 'sitemap.xml'));
+for (const p of ['/', '/salario-maternidade/', '/politica-de-privacidade/'])
+  ok(sitemap.includes(`<loc>${SITE}${p}</loc>`), `sitemap.xml sem <loc>${SITE}${p}</loc>`);
+ok(ler(path.join(DIST, 'robots.txt')).includes(`Sitemap: ${SITE}/sitemap.xml`), `robots.txt sem "Sitemap: ${SITE}/sitemap.xml"`);
+if (html.anuncio)
+  ok(html.anuncio.includes(`<link rel="canonical" href="${SITE}/salario-maternidade/">`), `anuncio: canonical deve ser ${SITE}/salario-maternidade/`);
 
 if (falhas.length) {
   console.error(`FALHOU (${falhas.length}):\n- ` + falhas.join('\n- '));

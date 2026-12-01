@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://weliton22-bit.github.io/site-weliton-morais/sitemap.xml
