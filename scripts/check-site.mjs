@@ -181,6 +181,28 @@ for (const arq of fs.existsSync(BLOG) ? fs.readdirSync(BLOG).filter((f) => f.end
   }
 }
 if (html.institucional) ok(/href="[^"]*blog\/"/.test(html.institucional), 'institucional: falta link para o blog');
+
+// Checklist de documentos (institucional): cada item aprovado em conteudo/checklist-documentos.md esta na pagina
+if (html.institucional) {
+  const h = html.institucional;
+  const t = texto(h);
+  ok(h.includes('id="documentos"'), 'checklist: falta a secao id="documentos"');
+  for (const slug of ['salario-maternidade', 'bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente'])
+    ok(h.includes(`data-painel="${slug}"`), `checklist: falta o painel ${slug}`);
+  ok(h.includes('data-local="checklist"'), 'checklist: botao do WhatsApp sem data-local="checklist"');
+  ok(h.includes('id="btn-checklist-beneficio"'), 'checklist: falta o atalho nas telas de beneficio');
+  const md = ler('conteudo/checklist-documentos.md');
+  for (let linha of md.split(/\r?\n/)) {
+    if (!linha.startsWith('- ')) continue;
+    linha = linha.slice(2).trim();
+    const rotulo = linha.match(/^(Título|Subtítulo|Aviso|Botão|Mensagem do WhatsApp):\s*(.*)$/);
+    if (rotulo) {
+      if (rotulo[1] === 'Mensagem do WhatsApp') continue; // montada no clique, com o beneficio escolhido
+      linha = rotulo[2];
+    }
+    ok(t.includes(norm(linha)), `checklist: item aprovado ausente: "${linha.slice(0, 70)}"`);
+  }
+}
 ok(ler(path.join(DIST, 'robots.txt')).includes(`Sitemap: ${SITE}/sitemap.xml`), `robots.txt sem "Sitemap: ${SITE}/sitemap.xml"`);
 if (html.anuncio)
   ok(html.anuncio.includes(`<link rel="canonical" href="${SITE}/salario-maternidade/">`), `anuncio: canonical deve ser ${SITE}/salario-maternidade/`);
