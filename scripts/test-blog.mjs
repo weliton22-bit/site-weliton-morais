@@ -59,6 +59,19 @@ teste('pasta vazia gera indice com mensagem', () => {
   sim(ler(path.join(d, 'index.html')).includes('Ainda não há textos publicados.'), 'mensagem de vazio');
 });
 
+teste('na previa o rascunho aparece marcado e fora do Google', () => {
+  const d = tmp();
+  const posts = gerarBlog({origem: 'scripts/fixtures/blog', destino: d, siteUrl: SITE, incluirRascunhos: true});
+  const r = posts.find((p) => p.slug === 'rascunho');
+  sim(r && r.rascunho === true, 'rascunho deveria vir na lista marcado como rascunho');
+  const h = ler(path.join(d, 'rascunho', 'index.html'));
+  sim(h.includes('<meta name="robots" content="noindex">'), 'rascunho sem noindex');
+  sim(h.includes('class="faixa-rascunho"'), 'rascunho sem a faixa de aviso');
+  sim(ler(path.join(d, 'index.html')).includes('Texto em rascunho'), 'rascunho fora da lista da previa');
+  const pub = ler(path.join(d, 'publicado', 'index.html'));
+  sim(!pub.includes('noindex') && !pub.includes('faixa-rascunho'), 'texto publicado marcado como rascunho');
+});
+
 teste('nome de arquivo invalido e recusado', () => {
   let erro = '';
   try { gerarBlog({origem: 'scripts/fixtures/blog-invalido', destino: tmp(), siteUrl: SITE}); } catch (e) { erro = e.message; }

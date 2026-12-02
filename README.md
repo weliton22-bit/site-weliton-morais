@@ -38,6 +38,26 @@ Com domínio próprio, defina `VITE_SITE_URL=https://seudominio` nas variáveis 
 
 Edite `public/favicon.svg` e rode `npm run favicon` (gera `public/favicon.ico`).
 
+## Blog
+
+Cada texto é um arquivo em `conteudo/blog/`. O nome do arquivo vira o endereço
+(`bpc-quem-tem-direito.md` → `/blog/bpc-quem-tem-direito/`; só letras minúsculas sem acento, números e hífen).
+
+```
+---
+titulo: BPC/LOAS: quem tem direito
+descricao: Até 160 caracteres, aparece no Google e na lista do blog.
+data: 2026-12-10
+rascunho: sim
+---
+
+Texto em Markdown: ## subtítulo, **negrito**, - listas, [link](endereço).
+```
+
+- `rascunho: sim` → aparece só nas prévias da Vercel (com faixa amarela e fora do Google) para aprovação.
+- Depois do "pode publicar" do Dr. Weliton: trocar para `rascunho: não`, juntar ao `main` e enviar.
+- Para ver rascunhos no computador: `BLOG_RASCUNHOS=1 npm run dev`.
+
 ## Textos aprovados
 
 Os textos da página de anúncio ficam em `conteudo/textos-pagina-anuncio.md`. A verificação confere se cada frase está na página.

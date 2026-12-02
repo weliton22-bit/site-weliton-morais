@@ -114,13 +114,13 @@ const rodape = `<footer class="rodape">
 })();
 </script>`;
 
-function pagina({titulo, descricao, canonical, ldjson, corpo}) {
+function pagina({titulo, descricao, canonical, ldjson, corpo, rascunho = false}) {
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${gtmHead}
+${rascunho ? '<meta name="robots" content="noindex">\n' : ''}${gtmHead}
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <link rel="canonical" href="${canonical}">
@@ -141,7 +141,7 @@ ${jsonSeguro(ldjson)}
 <body class="neutro">
 ${gtmBody}
 ${iconeWa}
-${cabecalho}
+${rascunho ? '<p class="faixa-rascunho">Rascunho para aprovação: este texto só aparece na prévia e ainda não está no site.</p>\n' : ''}${cabecalho}
 <main>
 ${corpo}
 </main>
@@ -153,10 +153,11 @@ ${rodape}
 
 /**
  * Gera o blog.
- * @param {{origem: string, destino: string, siteUrl: string}} opcoes
- * @returns {{slug: string, titulo: string, descricao: string, data: string}[]} posts publicados, do mais novo ao mais antigo
+ * incluirRascunhos: so nas previas, para o advogado aprovar; rascunho sai com faixa de aviso e noindex.
+ * @param {{origem: string, destino: string, siteUrl: string, incluirRascunhos?: boolean}} opcoes
+ * @returns {{slug: string, titulo: string, descricao: string, data: string, rascunho: boolean}[]} do mais novo ao mais antigo
  */
-export function gerarBlog({origem, destino, siteUrl}) {
+export function gerarBlog({origem, destino, siteUrl, incluirRascunhos = false}) {
   const arquivos = fs.existsSync(origem) ? fs.readdirSync(origem).filter((f) => f.endsWith('.md')) : [];
   const posts = [];
   for (const arquivo of arquivos) {
@@ -165,7 +166,7 @@ export function gerarBlog({origem, destino, siteUrl}) {
       throw new Error(`conteudo/blog/${arquivo}: use só letras minúsculas sem acento, números e hífen no nome do arquivo (ex.: bpc-quem-tem-direito.md)`);
     }
     const texto = lerTexto(path.join(origem, arquivo));
-    if (!texto.rascunho) posts.push({slug, ...texto});
+    if (!texto.rascunho || incluirRascunhos) posts.push({slug, ...texto});
   }
   posts.sort((a, b) => b.data.localeCompare(a.data));
 
@@ -208,6 +209,7 @@ ${marked.parse(p.corpo, {async: false})}
         image: `${siteUrl}/img/og-weliton.jpg`,
       },
       corpo,
+      rascunho: p.rascunho,
     });
     fs.mkdirSync(path.join(destino, p.slug), {recursive: true});
     fs.writeFileSync(path.join(destino, p.slug, 'index.html'), html);
@@ -215,7 +217,7 @@ ${marked.parse(p.corpo, {async: false})}
 
   const itens = posts.length
     ? `<ul class="lista-posts">
-${posts.map((p) => `      <li><a href="%BASE_URL%blog/${p.slug}/"><h2>${esc(p.titulo)}</h2><p>${esc(p.descricao)}</p><time datetime="${p.data}">${dataPorExtenso(p.data)}</time></a></li>`).join('\n')}
+${posts.map((p) => `      <li><a href="%BASE_URL%blog/${p.slug}/"><h2>${p.rascunho ? '[Rascunho] ' : ''}${esc(p.titulo)}</h2><p>${esc(p.descricao)}</p><time datetime="${p.data}">${dataPorExtenso(p.data)}</time></a></li>`).join('\n')}
     </ul>`
     : '<p class="lead">Ainda não há textos publicados.</p>';
   const indice = pagina({
@@ -233,5 +235,5 @@ ${posts.map((p) => `      <li><a href="%BASE_URL%blog/${p.slug}/"><h2>${esc(p.ti
   });
   fs.writeFileSync(path.join(destino, 'index.html'), indice);
 
-  return posts.map(({slug, titulo, descricao, data}) => ({slug, titulo, descricao, data}));
+  return posts.map(({slug, titulo, descricao, data, rascunho}) => ({slug, titulo, descricao, data, rascunho}));
 }

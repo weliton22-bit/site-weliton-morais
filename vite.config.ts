@@ -14,8 +14,10 @@ process.env.VITE_SITE_URL ??= process.env.VERCEL_PROJECT_PRODUCTION_URL
 const siteUrl = process.env.VITE_SITE_URL.replace(/\/$/, '');
 
 // Blog: os textos de conteudo/blog/*.md viram paginas em blog/ (pasta gerada, fora do Git).
-// Rascunhos nao sao gerados. Depois de editar um texto, reinicie o "npm run dev".
-const postsBlog = gerarBlog({origem: 'conteudo/blog', destino: 'blog', siteUrl});
+// Rascunhos so aparecem nas previas da Vercel (ou com BLOG_RASCUNHOS=1), para o advogado aprovar;
+// no site oficial nunca. Depois de editar um texto, reinicie o "npm run dev".
+const incluirRascunhos = process.env.VERCEL_ENV === 'preview' || process.env.BLOG_RASCUNHOS === '1';
+const postsBlog = gerarBlog({origem: 'conteudo/blog', destino: 'blog', siteUrl, incluirRascunhos});
 const entradasBlog = Object.fromEntries([
   ['blog', resolve(import.meta.dirname, 'blog/index.html')],
   ...postsBlog.map((p) => [`blog-${p.slug}`, resolve(import.meta.dirname, `blog/${p.slug}/index.html`)]),
@@ -26,7 +28,7 @@ const paginasPublicas = [
   '/salario-maternidade/',
   '/politica-de-privacidade/',
   '/blog/',
-  ...postsBlog.map((p) => `/blog/${p.slug}/`),
+  ...postsBlog.filter((p) => !p.rascunho).map((p) => `/blog/${p.slug}/`),
 ];
 
 export default defineConfig({
