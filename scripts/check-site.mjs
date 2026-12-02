@@ -182,6 +182,21 @@ for (const arq of fs.existsSync(BLOG) ? fs.readdirSync(BLOG).filter((f) => f.end
 }
 if (html.institucional) ok(/href="[^"]*blog\/"/.test(html.institucional), 'institucional: falta link para o blog');
 
+// Calculadora de prazo do salario-maternidade (institucional, #prazo): textos fixos aprovados na pagina
+if (html.institucional) {
+  const h = html.institucional;
+  const t = texto(h);
+  ok(h.includes('id="prazo"') && h.includes('id="form-prazo"') && h.includes('id="resultado-prazo"'), 'prazo: falta a secao da calculadora');
+  ok(h.includes('data-local="calculadora_prazo"'), 'prazo: botao do WhatsApp sem data-local="calculadora_prazo"');
+  const mdPrazo = ler('conteudo/calculadora-prazo.md');
+  for (const rotulo of ['Título', 'Explicação', 'Campo', 'Botão', 'Aviso', 'Botão do WhatsApp']) {
+    const frase = (mdPrazo.match(new RegExp(`^- ${rotulo}: (.*)$`, 'm')) || [])[1] || '';
+    ok(frase && t.includes(norm(frase)), `prazo: texto aprovado ausente (${rotulo}): "${frase.slice(0, 60)}"`);
+  }
+  const msg = (mdPrazo.match(/^- Mensagem do WhatsApp: (.*)$/m) || [])[1] || '';
+  ok(h.includes(encodeURIComponent(msg.trim())), 'prazo: mensagem do WhatsApp diferente da aprovada');
+}
+
 // Checklist de documentos (institucional): cada item aprovado em conteudo/checklist-documentos.md esta na pagina
 if (html.institucional) {
   const h = html.institucional;
