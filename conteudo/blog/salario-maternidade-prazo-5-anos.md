@@ -2,7 +2,7 @@
 titulo: Salário-maternidade: você tem até 5 anos para pedir
 descricao: O bebê já cresceu e você nunca recebeu o salário-maternidade? Entenda o prazo de 5 anos, quem pode pedir e o que separar para a primeira conversa.
 data: 2026-12-02
-rascunho: sim
+rascunho: não
 ---
 
 Muita mãe acredita que perdeu o prazo porque o bebê já cresceu, mas dentro desses 5 anos ainda é possível requerer o benefício.
