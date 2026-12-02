@@ -8,8 +8,8 @@
     "build": "vite build",
     "preview": "vite preview --port=4173",
     "images": "node scripts/optimize-images.mjs",
-    "check": "node scripts/check-site.mjs",
-    "check:vercel": "node scripts/check-site.mjs --vercel",
+    "check": "node scripts/test-blog.mjs && node scripts/check-site.mjs",
+    "check:vercel": "node scripts/test-blog.mjs && node scripts/check-site.mjs --vercel",
     "favicon": "node scripts/make-favicon.mjs",
     "test:blog": "node scripts/test-blog.mjs"
   },

@@ -20,3 +20,6 @@ previa/
 
 # Copia da foto (a usada fica em assets-src/)
 minha foto.jpeg
+
+# Paginas do blog geradas a partir de conteudo/blog (scripts/blog.mjs)
+/blog/
