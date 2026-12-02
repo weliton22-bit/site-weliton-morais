@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import {resolve} from 'node:path';
 import {defineConfig} from 'vite';
+import {gerarBlog} from './scripts/blog.mjs';
 
 // Na Vercel o site fica na raiz do dominio (BASE_PATH "/", o padrao).
 // No GitHub Pages o workflow usa BASE_PATH=/site-weliton-morais/.
@@ -11,7 +12,24 @@ process.env.VITE_SITE_URL ??= process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : 'https://weliton22-bit.github.io/site-weliton-morais';
 const siteUrl = process.env.VITE_SITE_URL.replace(/\/$/, '');
-const paginasPublicas = ['/', '/salario-maternidade/', '/politica-de-privacidade/'];
+
+// Blog: os textos de conteudo/blog/*.md viram paginas em blog/ (pasta gerada, fora do Git).
+// Rascunhos so aparecem nas previas da Vercel (ou com BLOG_RASCUNHOS=1), para o advogado aprovar;
+// no site oficial nunca. Depois de editar um texto, reinicie o "npm run dev".
+const incluirRascunhos = process.env.VERCEL_ENV === 'preview' || process.env.BLOG_RASCUNHOS === '1';
+const postsBlog = gerarBlog({origem: 'conteudo/blog', destino: 'blog', siteUrl, incluirRascunhos});
+const entradasBlog = Object.fromEntries([
+  ['blog', resolve(import.meta.dirname, 'blog/index.html')],
+  ...postsBlog.map((p) => [`blog-${p.slug}`, resolve(import.meta.dirname, `blog/${p.slug}/index.html`)]),
+]);
+
+const paginasPublicas = [
+  '/',
+  '/salario-maternidade/',
+  '/politica-de-privacidade/',
+  '/blog/',
+  ...postsBlog.filter((p) => !p.rascunho).map((p) => `/blog/${p.slug}/`),
+];
 
 export default defineConfig({
   base,
@@ -65,6 +83,7 @@ export default defineConfig({
         salarioMaternidade: resolve(import.meta.dirname, 'salario-maternidade/index.html'),
         politica: resolve(import.meta.dirname, 'politica-de-privacidade/index.html'),
         notFound: resolve(import.meta.dirname, '404.html'),
+        ...entradasBlog,
       },
     },
   },

@@ -92,6 +92,7 @@ const paginas = {
   anuncio: 'salario-maternidade/index.html',
   privacidade: 'politica-de-privacidade/index.html',
   erro404: '404.html',
+  blog: 'blog/index.html',
 };
 
 const html = {};
@@ -161,8 +162,25 @@ ok(!fs.existsSync('.github/workflows/deploy.yml'), 'ainda existe .github/workflo
 
 // SEO tecnico
 const sitemap = ler(path.join(DIST, 'sitemap.xml'));
-for (const p of ['/', '/salario-maternidade/', '/politica-de-privacidade/'])
+for (const p of ['/', '/salario-maternidade/', '/politica-de-privacidade/', '/blog/'])
   ok(sitemap.includes(`<loc>${SITE}${p}</loc>`), `sitemap.xml sem <loc>${SITE}${p}</loc>`);
+
+// Blog: cada texto publicado vira pagina e entra no sitemap; rascunho nunca vai ao ar
+const BLOG = 'conteudo/blog';
+for (const arq of fs.existsSync(BLOG) ? fs.readdirSync(BLOG).filter((f) => f.endsWith('.md')) : []) {
+  const slug = arq.slice(0, -3);
+  const rascunho = /^rascunho:\s*(sim|true)\s*$/im.test(ler(path.join(BLOG, arq)));
+  const pag = path.join(DIST, 'blog', slug, 'index.html');
+  if (rascunho) {
+    ok(!fs.existsSync(pag), `blog: rascunho ${arq} foi publicado`);
+    ok(!sitemap.includes(`/blog/${slug}/`), `blog: rascunho ${arq} esta no sitemap`);
+    ok(!(html.blog || '').includes(`blog/${slug}/`), `blog: rascunho ${arq} aparece na lista`);
+  } else {
+    ok(fs.existsSync(pag), `blog: texto ${arq} nao foi gerado`);
+    ok(sitemap.includes(`<loc>${SITE}/blog/${slug}/</loc>`), `blog: texto ${arq} fora do sitemap`);
+  }
+}
+if (html.institucional) ok(/href="[^"]*blog\/"/.test(html.institucional), 'institucional: falta link para o blog');
 ok(ler(path.join(DIST, 'robots.txt')).includes(`Sitemap: ${SITE}/sitemap.xml`), `robots.txt sem "Sitemap: ${SITE}/sitemap.xml"`);
 if (html.anuncio)
   ok(html.anuncio.includes(`<link rel="canonical" href="${SITE}/salario-maternidade/">`), `anuncio: canonical deve ser ${SITE}/salario-maternidade/`);
