@@ -49,7 +49,7 @@ teste('titulo com aspas e sinais nao quebra HTML nem JSON-LD', () => {
   sim(h.includes('content="Descrição com &quot;aspas&quot; &amp; sinais &lt;b&gt;."'), 'meta description sem escape');
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   igual(ld.headline, 'Pedido "negado" e a regra < 10 contribuições', 'headline');
-  sim(!/<\/script/i.test(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]), 'JSON-LD pode fechar o script');
+  sim(!h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].includes('<'), 'JSON-LD com "<" sem escape (poderia fechar o script)');
 });
 
 teste('pasta vazia gera indice com mensagem', () => {
