@@ -292,6 +292,24 @@ a.marca { text-decoration: none; color: inherit; }
 .lista-posts p { margin-top: 6px; }
 .lista-posts time { display: block; margin-top: 8px; font-size: .88rem; color: var(--suave); }
 
+/* Páginas de benefício (/bpc-loas/ ...) */
+.migalhas { padding-top: 6px; font-size: .9rem; color: var(--suave); }
+.migalhas a { font-weight: 600; text-decoration: none; }
+.hero-beneficio { padding: 20px 0 48px; }
+.olho-beneficio { font-size: .92rem; font-weight: 600; color: var(--salvia); }
+.hero-beneficio h1 { margin-top: 10px; font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem); line-height: 1.12; }
+.hero-beneficio .lead { margin-top: 14px; font-size: 1.08rem; color: var(--texto); }
+.hero-beneficio .btn { margin-top: 22px; }
+.hero-beneficio .aviso { margin-top: 10px; font-size: .9rem; color: var(--suave); }
+@media (max-width: 599px) { .hero-beneficio .btn { width: 100%; } }
+.paragrafo-beneficio { margin-top: 14px; }
+@media (min-width: 900px) { .resumo-4 { grid-template-columns: repeat(4, 1fr); } }
+.resumo-4 dt { font-size: 1.3rem; }
+.link-forte { font-weight: 700; color: var(--ameixa); }
+.outros-beneficios { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.outros-beneficios a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: var(--superficie); border: 1px solid var(--linha); font-weight: 600; text-decoration: none; }
+.outros-beneficios a:hover { border-color: var(--ameixa); }
+
 /* Páginas de texto (privacidade, 404) */
 .texto { padding: 40px 0 72px; }
 .texto h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); margin-top: 10px; }

@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import {resolve} from 'node:path';
 import {defineConfig} from 'vite';
 import {gerarBlog} from './scripts/blog.mjs';
+import {gerarBeneficios} from './scripts/beneficios.mjs';
 
 // Na Vercel o site fica na raiz do dominio (BASE_PATH "/", o padrao).
 // No GitHub Pages o workflow usa BASE_PATH=/site-weliton-morais/.
@@ -23,9 +24,15 @@ const entradasBlog = Object.fromEntries([
   ...postsBlog.map((p) => [`blog-${p.slug}`, resolve(import.meta.dirname, `blog/${p.slug}/index.html`)]),
 ]);
 
+// Paginas proprias de cada beneficio (/bpc-loas/ ...), geradas do BENEFITS_DATA do index.html
+// e de conteudo/seo-beneficios.json. Pastas geradas, fora do Git.
+const beneficios = gerarBeneficios({indexHtml: 'index.html', seo: 'conteudo/seo-beneficios.json', raiz: '.', siteUrl});
+const entradasBeneficios = Object.fromEntries(beneficios.map((s) => [`beneficio-${s}`, resolve(import.meta.dirname, `${s}/index.html`)]));
+
 const paginasPublicas = [
   '/',
   '/salario-maternidade/',
+  ...beneficios.map((s) => `/${s}/`),
   '/politica-de-privacidade/',
   '/blog/',
   ...postsBlog.filter((p) => !p.rascunho).map((p) => `/blog/${p.slug}/`),
@@ -84,6 +91,7 @@ export default defineConfig({
         politica: resolve(import.meta.dirname, 'politica-de-privacidade/index.html'),
         notFound: resolve(import.meta.dirname, '404.html'),
         ...entradasBlog,
+        ...entradasBeneficios,
       },
     },
   },

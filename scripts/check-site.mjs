@@ -222,6 +222,48 @@ ok(ler(path.join(DIST, 'robots.txt')).includes(`Sitemap: ${SITE}/sitemap.xml`), 
 if (html.anuncio)
   ok(html.anuncio.includes(`<link rel="canonical" href="${SITE}/salario-maternidade/">`), `anuncio: canonical deve ser ${SITE}/salario-maternidade/`);
 
+// Paginas proprias de cada beneficio (antes eram telas dentro da pagina inicial, invisiveis para o Google)
+const BENEFICIOS = ['bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente'];
+for (const slug of BENEFICIOS) {
+  const h = ler(path.join(DIST, slug, 'index.html'));
+  ok(h, `beneficio: pagina /${slug}/ nao foi gerada`);
+  if (!h) continue;
+  ok((h.match(/<h1[\s>]/g) || []).length === 1, `beneficio ${slug}: precisa de exatamente 1 <h1>`);
+  ok(h.includes('GTM-T9MX6M7Z'), `beneficio ${slug}: sem GTM`);
+  ok(/data-local="pagina_beneficio_topo"/.test(h) && /data-local="pagina_beneficio_final"/.test(h), `beneficio ${slug}: botoes do WhatsApp sem medicao`);
+  ok(h.includes(`#documentos/${slug}`), `beneficio ${slug}: falta link para o checklist`);
+  ok(/"@type": ?"BreadcrumbList"/.test(h), `beneficio ${slug}: falta BreadcrumbList`);
+  ok(sitemap.includes(`<loc>${SITE}/${slug}/</loc>`), `beneficio ${slug}: fora do sitemap`);
+  if (html.institucional) ok(new RegExp(`href="[^"]*${slug}/"`).test(html.institucional), `institucional: falta link de verdade para /${slug}/`);
+}
+
+// SEO em todas as paginas publicas: titulo, descricao, canonical, Open Graph, idioma
+function paginasHtml(dir, rel = '') {
+  const out = [];
+  for (const f of fs.readdirSync(dir, {withFileTypes: true})) {
+    if (f.isDirectory() && f.name !== 'assets') out.push(...paginasHtml(path.join(dir, f.name), rel + f.name + '/'));
+    else if (f.name === 'index.html') out.push(rel);
+  }
+  return out;
+}
+const attr = (h, re) => ((h.match(re) || [])[1] || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+for (const rota of paginasHtml(DIST)) {
+  const h = ler(path.join(DIST, rota, 'index.html'));
+  const nome = '/' + rota;
+  const url = `${SITE}/${rota}`;
+  const titulo = attr(h, /<title>([^<]*)<\/title>/);
+  const desc = attr(h, /<meta name="description" content="([^"]*)"/);
+  ok(/<html lang="pt-BR"/.test(h), `seo ${nome}: falta lang="pt-BR"`);
+  ok(titulo.length >= 30 && titulo.length <= 65, `seo ${nome}: titulo com ${titulo.length} caracteres (30 a 65): "${titulo}"`);
+  ok(desc.length >= 120 && desc.length <= 160, `seo ${nome}: description com ${desc.length} caracteres (120 a 160)`);
+  ok(attr(h, /<link rel="canonical"[^>]*href="([^"]*)"/) === url, `seo ${nome}: canonical deve ser ${url}`);
+  ok(attr(h, /<meta property="og:url"[^>]*content="([^"]*)"/) === url, `seo ${nome}: og:url deve ser ${url}`);
+  ok(attr(h, /<meta property="og:title"[^>]*content="([^"]*)"/).length > 10, `seo ${nome}: falta og:title`);
+  ok(attr(h, /<meta property="og:description"[^>]*content="([^"]*)"/).length > 50, `seo ${nome}: falta og:description`);
+  ok(/<meta property="og:image"[^>]*content="https?:\/\//.test(h), `seo ${nome}: falta og:image absoluta`);
+  ok(/<meta name="twitter:card"/.test(h), `seo ${nome}: falta twitter:card`);
+}
+
 if (falhas.length) {
   console.error(`FALHOU (${falhas.length}):\n- ` + falhas.join('\n- '));
   process.exit(1);

@@ -23,3 +23,10 @@ minha foto.jpeg
 
 # Paginas do blog geradas a partir de conteudo/blog (scripts/blog.mjs)
 /blog/
+
+# Paginas de beneficio geradas por scripts/beneficios.mjs
+/bpc-loas/
+/auxilio-doenca/
+/aposentadorias/
+/pensao-por-morte/
+/auxilio-acidente/
