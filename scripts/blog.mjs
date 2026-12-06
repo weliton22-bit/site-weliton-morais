@@ -63,7 +63,7 @@ export function gerarBlog({origem, destino, siteUrl, incluirRascunhos = false}) 
   fs.rmSync(destino, {recursive: true, force: true});
   fs.mkdirSync(destino, {recursive: true});
 
-  const autor = {'@type': 'Person', name: 'Weliton de Morais Soares', jobTitle: 'Advogado previdenciarista', identifier: 'OAB/MA 29.012'};
+  const autor = {'@id': `${siteUrl}/#advogado`, '@type': 'Person', name: 'Weliton Morais', alternateName: 'Weliton de Morais Soares', url: `${siteUrl}/`, jobTitle: 'Advogado previdenciarista', identifier: 'OAB/MA 29.012'};
 
   for (const p of posts) {
     const canonical = `${siteUrl}/blog/${p.slug}/`;

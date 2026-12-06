@@ -57,7 +57,8 @@ function ldjson(html, nome) {
   }
   return out;
 }
-const areas = (lds) => JSON.stringify(lds.map((d) => d.areaServed).filter(Boolean));
+// areaServed de cada ficha, inclusive as que vem agrupadas em "@graph"
+const areas = (lds) => JSON.stringify(lds.flatMap((d) => (d['@graph'] ? d['@graph'] : [d])).map((d) => d.areaServed).filter(Boolean));
 
 // Frases aprovadas do anuncio, tiradas do proprio arquivo de textos
 function textosAnuncio() {
@@ -246,6 +247,27 @@ function paginasHtml(dir, rel = '') {
   return out;
 }
 const attr = (h, re) => ((h.match(re) || [])[1] || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+// Ficha de identificacao para o Google (dados estruturados) na pagina inicial: liga o nome do advogado,
+// o escritorio, o site e o Instagram como a mesma pessoa/entidade
+if (html.institucional) {
+  const lds = ldjson(html.institucional, 'institucional');
+  const todos = lds.flatMap((d) => (d['@graph'] ? d['@graph'] : [d]));
+  const pessoa = todos.find((d) => d['@type'] === 'Person' || (Array.isArray(d['@type']) && d['@type'].includes('Person')));
+  const escritorio = todos.find((d) => d['@type'] === 'LegalService');
+  const site = todos.find((d) => d['@type'] === 'WebSite');
+  ok(pessoa, 'ficha: falta a pessoa (Person) na pagina inicial');
+  if (pessoa) {
+    ok(pessoa.name === 'Weliton Morais', 'ficha: nome da pessoa deve ser "Weliton Morais"');
+    for (const n of ['Weliton de Morais Soares', 'Dr. Weliton Morais'])
+      ok((pessoa.alternateName || []).includes(n), `ficha: falta a variacao de nome "${n}"`);
+    ok((pessoa.sameAs || []).includes('https://www.instagram.com/adv.welitonmorais/'), 'ficha: falta o Instagram da pessoa');
+    ok(pessoa.url === `${SITE}/`, 'ficha: url da pessoa deve ser o site');
+    ok(/OAB\/MA 29\.012/.test(JSON.stringify(pessoa)), 'ficha: falta a OAB/MA 29.012 na pessoa');
+  }
+  ok(escritorio && escritorio.url === `${SITE}/` && escritorio.founder && escritorio.founder['@id'] === (pessoa || {})['@id'], 'ficha: escritorio (LegalService) precisa do url do site e apontar para a pessoa');
+  ok(site && site.url === `${SITE}/` && site.publisher, 'ficha: falta o WebSite ligado ao escritorio');
+}
+
 // Frases com termos populares aprovadas para o texto visivel das paginas (conteudo/termos-populares.json)
 const frasesPopulares = JSON.parse(ler('conteudo/termos-populares.json') || '{}');
 for (const [slug, frases] of Object.entries(frasesPopulares)) {
