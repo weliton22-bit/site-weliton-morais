@@ -121,6 +121,7 @@ export function gerarBeneficios({indexHtml, seo, raiz, siteUrl}) {
           url: canonical,
           areaServed: {'@type': 'Country', name: 'Brasil'},
           provider: {
+            '@id': `${siteUrl}/#escritorio`,
             '@type': 'LegalService',
             name: 'Weliton Morais Advocacia',
             telephone: '+55 98 99149-6231',
