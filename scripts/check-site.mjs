@@ -133,8 +133,7 @@ if (html.anuncio) {
   ok(!/todo o Brasil/i.test(t), 'anuncio: nao deve dizer "todo o Brasil"');
   const a = areas(ldjson(h, 'anuncio'));
   ok(a.includes('Maranhão') && a.includes('Piauí'), 'anuncio: areaServed deve ter Maranhão e Piauí');
-  const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
-  ok(title.length > 0 && title.length <= 70, `anuncio: <title> com ${title.length} caracteres (max 70)`);
+  // Tamanho do <title>: conferido junto com o SEO de todas as paginas, mais abaixo
 }
 
 // Institucional
@@ -247,6 +246,17 @@ function paginasHtml(dir, rel = '') {
   return out;
 }
 const attr = (h, re) => ((h.match(re) || [])[1] || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+// Termos populares aprovados (como o segurado pesquisa), alem do termo tecnico: [no titulo, na descricao]
+const TERMOS_POPULARES = {
+  'bpc-loas/': ['benefício do idoso', 'benefício do idoso'],
+  'auxilio-doenca/': ['Afastamento pelo INSS', 'encostar pelo INSS'],
+  'aposentadorias/': ['rural', 'lavrador'],
+  'pensao-por-morte/': ['pensão da viúva', 'viúva'],
+  'auxilio-acidente/': ['indenização do INSS', 'sequela'],
+  'salario-maternidade/': ['auxílio-maternidade', 'auxílio-maternidade'],
+};
+const titulosVistos = new Map();
+const descricoesVistas = new Map();
 for (const rota of paginasHtml(DIST)) {
   const h = ler(path.join(DIST, rota, 'index.html'));
   const nome = '/' + rota;
@@ -254,8 +264,20 @@ for (const rota of paginasHtml(DIST)) {
   const titulo = attr(h, /<title>([^<]*)<\/title>/);
   const desc = attr(h, /<meta name="description" content="([^"]*)"/);
   ok(/<html lang="pt-BR"/.test(h), `seo ${nome}: falta lang="pt-BR"`);
-  ok(titulo.length >= 30 && titulo.length <= 65, `seo ${nome}: titulo com ${titulo.length} caracteres (30 a 65): "${titulo}"`);
+  // O Google mostra ~60 caracteres: as palavras de busca (antes do " | ") precisam caber; o nome pode ser cortado
+  const principal = titulo.split(' | ')[0];
+  ok(titulo.length >= 30 && titulo.length <= 85 && principal.length <= 62, `seo ${nome}: titulo com ${titulo.length} caracteres e parte principal com ${principal.length} (max 85 e 62): "${titulo}"`);
   ok(desc.length >= 120 && desc.length <= 160, `seo ${nome}: description com ${desc.length} caracteres (120 a 160)`);
+  // Cada pagina com titulo e descricao so dela
+  ok(!titulosVistos.has(titulo), `seo ${nome}: mesmo titulo de ${titulosVistos.get(titulo)}`);
+  ok(!descricoesVistas.has(desc), `seo ${nome}: mesma descricao de ${descricoesVistas.get(desc)}`);
+  titulosVistos.set(titulo, nome);
+  descricoesVistas.set(desc, nome);
+  if (TERMOS_POPULARES[rota]) {
+    const [noTitulo, naDescricao] = TERMOS_POPULARES[rota];
+    ok(titulo.includes(noTitulo), `seo ${nome}: titulo sem o termo popular "${noTitulo}"`);
+    ok(desc.includes(naDescricao), `seo ${nome}: descricao sem o termo popular "${naDescricao}"`);
+  }
   ok(attr(h, /<link rel="canonical"[^>]*href="([^"]*)"/) === url, `seo ${nome}: canonical deve ser ${url}`);
   ok(attr(h, /<meta property="og:url"[^>]*content="([^"]*)"/) === url, `seo ${nome}: og:url deve ser ${url}`);
   ok(attr(h, /<meta property="og:title"[^>]*content="([^"]*)"/).length > 10, `seo ${nome}: falta og:title`);
