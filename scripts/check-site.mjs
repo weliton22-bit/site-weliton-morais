@@ -246,6 +246,14 @@ function paginasHtml(dir, rel = '') {
   return out;
 }
 const attr = (h, re) => ((h.match(re) || [])[1] || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+// Frases com termos populares aprovadas para o texto visivel das paginas (conteudo/termos-populares.json)
+const frasesPopulares = JSON.parse(ler('conteudo/termos-populares.json') || '{}');
+for (const [slug, frases] of Object.entries(frasesPopulares)) {
+  if (slug.startsWith('_')) continue;
+  const t = texto(ler(path.join(DIST, slug, 'index.html'))).replace(/&quot;/g, '"');
+  for (const f of frases) ok(t.includes(norm(f)), `texto /${slug}/: frase aprovada ausente: "${f.slice(0, 60)}"`);
+}
+
 // Termos populares aprovados (como o segurado pesquisa), alem do termo tecnico: [no titulo, na descricao]
 const TERMOS_POPULARES = {
   'bpc-loas/': ['benefício do idoso', 'benefício do idoso'],
