@@ -2,7 +2,7 @@
 titulo: Aposentadoria em 2027: o que muda nas regras do INSS
 descricao: Em 2027 mudam a idade mínima e os pontos de duas regras de transição da aposentadoria. Veja o que muda, o que fica igual e o que é direito adquirido.
 data: 2026-12-07
-rascunho: sim
+rascunho: não
 ---
 
 Com a chegada de 2027, muita gente quer saber se vai ficar mais difícil se aposentar. O Ministério da Previdência publicou, em novembro de 2026, o que muda a partir de 1º de janeiro.
