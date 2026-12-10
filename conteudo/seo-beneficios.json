@@ -18,5 +18,9 @@
   "auxilio-acidente": {
     "titulo": "Auxílio-acidente: indenização do INSS por sequela | Dr. Weliton Morais",
     "descricao": "Auxílio-acidente, a indenização mensal do INSS para quem ficou com sequela de acidente de trabalho, de moto ou de qualquer tipo. Veja quem tem direito."
+  },
+  "aposentadoria-por-invalidez": {
+    "titulo": "Aposentadoria por invalidez (incapacidade permanente) | Dr. Weliton Morais",
+    "descricao": "Aposentadoria por invalidez, hoje aposentadoria por incapacidade permanente: quem tem direito, perícia do INSS e o que fazer se foi negado ou cortado."
   }
 }

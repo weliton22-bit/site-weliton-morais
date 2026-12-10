@@ -202,7 +202,7 @@ if (html.institucional) {
   const h = html.institucional;
   const t = texto(h);
   ok(h.includes('id="documentos"'), 'checklist: falta a secao id="documentos"');
-  for (const slug of ['salario-maternidade', 'bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente'])
+  for (const slug of ['salario-maternidade', 'bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente', 'aposentadoria-por-invalidez'])
     ok(h.includes(`data-painel="${slug}"`), `checklist: falta o painel ${slug}`);
   ok(h.includes('data-local="checklist"'), 'checklist: botao do WhatsApp sem data-local="checklist"');
   ok(h.includes('id="btn-checklist-beneficio"'), 'checklist: falta o atalho nas telas de beneficio');
@@ -223,7 +223,7 @@ if (html.anuncio)
   ok(html.anuncio.includes(`<link rel="canonical" href="${SITE}/salario-maternidade/">`), `anuncio: canonical deve ser ${SITE}/salario-maternidade/`);
 
 // Paginas proprias de cada beneficio (antes eram telas dentro da pagina inicial, invisiveis para o Google)
-const BENEFICIOS = ['bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente'];
+const BENEFICIOS = ['bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente', 'aposentadoria-por-invalidez'];
 for (const slug of BENEFICIOS) {
   const h = ler(path.join(DIST, slug, 'index.html'));
   ok(h, `beneficio: pagina /${slug}/ nao foi gerada`);
@@ -297,6 +297,7 @@ const TERMOS_POPULARES = {
   'pensao-por-morte/': ['pensão da viúva', 'viúva'],
   'auxilio-acidente/': ['indenização do INSS', 'sequela'],
   'salario-maternidade/': ['auxílio-maternidade', 'auxílio-maternidade'],
+  'aposentadoria-por-invalidez/': ['incapacidade permanente', 'incapacidade permanente'],
 };
 const titulosVistos = new Map();
 const descricoesVistas = new Map();
