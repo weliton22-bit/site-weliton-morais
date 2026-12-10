@@ -347,8 +347,8 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <!-- 1. CABEÇALHO (NAVBAR FIXA E LIMPA) -->
-  <header class="sticky top-0 z-40 bg-fundo/95 backdrop-blur-md border-b border-slate-200/85">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4 sm:gap-8">
+  <header id="cabecalho" class="cabecalho sticky top-0 z-40 border-b border-slate-200/85">
+    <div class="cabecalho-linha max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4 sm:gap-8">
       <!-- Identidade Profissional (Esquerda) -->
       <a
         href="#home"
@@ -380,13 +380,25 @@
           >
             Sobre
           </a>
-          <a
-            href="#beneficios"
-            data-nav="beneficios"
-            class="nav-link whitespace-nowrap shrink-0 hover:text-ameixa transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa rounded"
-          >
-            Benefícios
-          </a>
+          <div class="relative" data-menu>
+            <button type="button" aria-expanded="false" aria-controls="menu-beneficios" class="nav-link inline-flex items-center gap-1 whitespace-nowrap hover:text-ameixa transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa rounded">
+              Benefícios
+              <svg class="w-4 h-4 seta-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="menu-beneficios" class="menu-lista absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64" hidden>
+              <div class="rounded-2xl bg-white border border-slate-200 shadow-float p-2">
+                <a href="salario-maternidade/">Salário-maternidade</a>
+                <a href="bpc-loas/">BPC/LOAS</a>
+                <a href="auxilio-doenca/">Auxílio-doença</a>
+                <a href="aposentadorias/">Aposentadorias</a>
+                <a href="pensao-por-morte/">Pensão por morte</a>
+                <a href="auxilio-acidente/">Auxílio-acidente</a>
+                <hr class="my-1.5 border-slate-200">
+                <a href="#documentos">Checklist de documentos</a>
+                <a href="#prazo">Prazo do salário-maternidade</a>
+              </div>
+            </div>
+          </div>
           <a
             href="blog/"
             class="nav-link whitespace-nowrap shrink-0 hover:text-ameixa transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa rounded"
@@ -469,6 +481,15 @@
           Salário-Maternidade
         </a>
       </div>
+      <p class="mt-3 mb-1 px-1 text-xs font-semibold text-suave">Benefícios</p>
+      <div class="grid grid-cols-2 gap-1 text-sm text-ameixaEscura">
+        <a href="bpc-loas/" class="py-2 px-2 rounded-lg hover:bg-slate-100">BPC/LOAS</a>
+        <a href="auxilio-doenca/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Auxílio-doença</a>
+        <a href="aposentadorias/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Aposentadorias</a>
+        <a href="pensao-por-morte/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Pensão por morte</a>
+        <a href="auxilio-acidente/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Auxílio-acidente</a>
+        <a href="#documentos" class="py-2 px-2 rounded-lg hover:bg-slate-100">Checklist de documentos</a>
+      </div>
     </nav>
   </header>
 
@@ -478,32 +499,33 @@
   <main id="view-home">
 
     <!-- A. HERO SECTION -->
-    <section id="home" class="relative pt-8 pb-10 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16 border-b border-slate-200/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="home" class="hero-escuro relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div class="hero-luz" aria-hidden="true"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 lg:gap-14 items-center">
 
           <div class="text-left">
-            <p class="text-sm sm:text-[0.95rem] font-semibold text-salviaEscura mb-3">Advocacia previdenciária</p>
+            <p class="text-sm sm:text-[0.95rem] font-semibold text-amber-300 mb-3">Advocacia previdenciária</p>
 
-            <h1 class="font-serif text-[1.95rem] sm:text-4xl lg:text-[2.85rem] text-ameixa leading-[1.12]">
+            <h1 class="font-serif text-[1.95rem] sm:text-4xl lg:text-[2.85rem] text-white leading-[1.12]">
               Deseja requerer o seu benefício junto ao INSS com segurança e agilidade?
             </h1>
 
-            <p class="mt-4 text-base sm:text-lg text-texto leading-relaxed max-w-2xl">
+            <p class="mt-4 text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl">
               Cuidamos de cada detalhe do seu pedido administrativo ou judicial para garantir que você e sua família recebam o amparo previdenciário a que têm direito.
             </p>
 
-            <div class="mt-6 rounded-2xl bg-white p-4 sm:p-5 max-w-xl" aria-label="Acesso rápido aos benefícios previdenciários">
-              <p class="text-sm text-suave mb-3">
+            <div class="mt-6 rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 max-w-xl" aria-label="Acesso rápido aos benefícios previdenciários">
+              <p class="text-sm text-white/80 mb-3">
                 Selecione o benefício para ver os requisitos:
               </p>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                <a href="salario-maternidade/" data-open-benefit="salario-maternidade" class="inline-flex items-center justify-center rounded-full bg-fundo hover:bg-emerald-50 text-ameixa border border-slate-200 hover:border-ameixa/40 text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Salário-Maternidade</a>
-                <a href="bpc-loas/" data-open-benefit="bpc-loas" class="inline-flex items-center justify-center rounded-full bg-fundo hover:bg-emerald-50 text-ameixa border border-slate-200 hover:border-ameixa/40 text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">BPC/LOAS</a>
-                <a href="auxilio-doenca/" data-open-benefit="auxilio-doenca" class="inline-flex items-center justify-center rounded-full bg-fundo hover:bg-emerald-50 text-ameixa border border-slate-200 hover:border-ameixa/40 text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Auxílio-Doença</a>
-                <a href="aposentadorias/" data-open-benefit="aposentadorias" class="inline-flex items-center justify-center rounded-full bg-fundo hover:bg-emerald-50 text-ameixa border border-slate-200 hover:border-ameixa/40 text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Aposentadorias</a>
-                <a href="pensao-por-morte/" data-open-benefit="pensao-por-morte" class="inline-flex items-center justify-center rounded-full bg-fundo hover:bg-emerald-50 text-ameixa border border-slate-200 hover:border-ameixa/40 text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Pensão por Morte</a>
-                <a href="auxilio-acidente/" data-open-benefit="auxilio-acidente" class="inline-flex items-center justify-center rounded-full bg-fundo hover:bg-emerald-50 text-ameixa border border-slate-200 hover:border-ameixa/40 text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Auxílio-Acidente</a>
+                <a href="salario-maternidade/" data-open-benefit="salario-maternidade" class="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white text-white hover:text-ameixa border border-white/25 hover:border-white text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Salário-Maternidade</a>
+                <a href="bpc-loas/" data-open-benefit="bpc-loas" class="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white text-white hover:text-ameixa border border-white/25 hover:border-white text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">BPC/LOAS</a>
+                <a href="auxilio-doenca/" data-open-benefit="auxilio-doenca" class="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white text-white hover:text-ameixa border border-white/25 hover:border-white text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Auxílio-Doença</a>
+                <a href="aposentadorias/" data-open-benefit="aposentadorias" class="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white text-white hover:text-ameixa border border-white/25 hover:border-white text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Aposentadorias</a>
+                <a href="pensao-por-morte/" data-open-benefit="pensao-por-morte" class="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white text-white hover:text-ameixa border border-white/25 hover:border-white text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Pensão por Morte</a>
+                <a href="auxilio-acidente/" data-open-benefit="auxilio-acidente" class="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white text-white hover:text-ameixa border border-white/25 hover:border-white text-sm font-semibold px-3 py-2.5 min-h-[44px] text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Auxílio-Acidente</a>
               </div>
             </div>
 
@@ -519,7 +541,7 @@
                 <span>Verificar se tenho direito</span>
               </a>
 
-              <p class="mt-3.5 text-sm text-suave">
+              <p class="mt-3.5 text-sm text-white/75">
                 Sua mensagem é respondida pessoalmente, o quanto antes.
               </p>
             </div>
@@ -541,14 +563,14 @@
                 />
               </picture>
             </div>
-            <figcaption class="mt-3 text-center text-sm text-suave">Dr. Weliton Morais, OAB/MA 29.012</figcaption>
+            <figcaption class="mt-3 text-center text-sm text-white/75">Dr. Weliton Morais, OAB/MA 29.012</figcaption>
           </figure>
         </div>
 
-        <ul class="mt-10 grid gap-2.5 sm:grid-cols-3 text-sm sm:text-[0.95rem] text-texto">
-          <li class="flex items-center gap-2.5 rounded-xl bg-white px-4 py-3"><i data-lucide="monitor-smartphone" class="w-5 h-5 text-salvia shrink-0" aria-hidden="true"></i><span>Atendimento 100% digital em todo o Brasil</span></li>
-          <li class="flex items-center gap-2.5 rounded-xl bg-white px-4 py-3"><i data-lucide="map-pin" class="w-5 h-5 text-salvia shrink-0" aria-hidden="true"></i><span>Base em Altamira do Maranhão (MA)</span></li>
-          <li class="flex items-center gap-2.5 rounded-xl bg-white px-4 py-3"><i data-lucide="shield-check" class="w-5 h-5 text-salvia shrink-0" aria-hidden="true"></i><span>Sigilo e análise individualizada</span></li>
+        <ul class="mt-10 grid gap-2.5 sm:grid-cols-3 text-sm sm:text-[0.95rem] text-white">
+          <li class="flex items-center gap-2.5 rounded-xl bg-white/10 border border-white/15 px-4 py-3"><i data-lucide="monitor-smartphone" class="w-5 h-5 text-salvia shrink-0" aria-hidden="true"></i><span>Atendimento 100% digital em todo o Brasil</span></li>
+          <li class="flex items-center gap-2.5 rounded-xl bg-white/10 border border-white/15 px-4 py-3"><i data-lucide="map-pin" class="w-5 h-5 text-salvia shrink-0" aria-hidden="true"></i><span>Base em Altamira do Maranhão (MA)</span></li>
+          <li class="flex items-center gap-2.5 rounded-xl bg-white/10 border border-white/15 px-4 py-3"><i data-lucide="shield-check" class="w-5 h-5 text-salvia shrink-0" aria-hidden="true"></i><span>Sigilo e análise individualizada</span></li>
         </ul>
       </div>
     </section>
@@ -565,7 +587,7 @@
 
         <div class="mt-9 sm:mt-11 grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Card 1 -->
-          <article class="fade-card bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
+          <article class="fade-card cartao-luz bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
             <div class="flex items-center justify-between gap-4 mb-5">
               <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-200/70 flex items-center justify-center text-salvia shrink-0">
                 <i data-lucide="file-x-2" class="w-5 h-5" aria-hidden="true"></i>
@@ -581,7 +603,7 @@
           </article>
 
           <!-- Card 2 -->
-          <article class="fade-card bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
+          <article class="fade-card cartao-luz bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
             <div class="flex items-center justify-between gap-4 mb-5">
               <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-200/70 flex items-center justify-center text-salvia shrink-0">
                 <i data-lucide="calculator" class="w-5 h-5" aria-hidden="true"></i>
@@ -597,7 +619,7 @@
           </article>
 
           <!-- Card 3 -->
-          <article class="fade-card bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
+          <article class="fade-card cartao-luz bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
             <div class="flex items-center justify-between gap-4 mb-5">
               <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-200/70 flex items-center justify-center text-salvia shrink-0">
                 <i data-lucide="compass" class="w-5 h-5" aria-hidden="true"></i>
@@ -613,7 +635,7 @@
           </article>
 
           <!-- Card 4 -->
-          <article class="fade-card bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
+          <article class="fade-card cartao-luz bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 shadow-card">
             <div class="flex items-center justify-between gap-4 mb-5">
               <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-200/70 flex items-center justify-center text-salvia shrink-0">
                 <i data-lucide="hourglass" class="w-5 h-5" aria-hidden="true"></i>
@@ -632,7 +654,7 @@
     </section>
 
     <!-- C. SEÇÃO: NOSSAS ESPECIALIDADES (CARDS CLICÁVEIS -> SUBPÁGINAS) -->
-    <section id="beneficios" class="py-14 sm:py-20 bg-white border-y border-slate-200/80 scroll-mt-20">
+    <section id="beneficios" class="py-14 sm:py-20 secao-salvia border-y border-slate-200/80 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div class="max-w-2xl">
@@ -650,7 +672,7 @@
           <!-- Especialidade 1: Salário-Maternidade -->
           <a href="salario-maternidade/"
             data-open-benefit="salario-maternidade"
-            class="fade-card transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
+            class="fade-card cartao-luz transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
           >
             <div>
               <div class="flex items-center justify-between gap-4 mb-5">
@@ -675,7 +697,7 @@
           <!-- Especialidade 2: BPC/LOAS -->
           <a href="bpc-loas/"
             data-open-benefit="bpc-loas"
-            class="fade-card transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
+            class="fade-card cartao-luz transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
           >
             <div>
               <div class="flex items-center justify-between gap-4 mb-5">
@@ -700,7 +722,7 @@
           <!-- Especialidade 3: Auxílio-Doença -->
           <a href="auxilio-doenca/"
             data-open-benefit="auxilio-doenca"
-            class="fade-card transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
+            class="fade-card cartao-luz transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
           >
             <div>
               <div class="flex items-center justify-between gap-4 mb-5">
@@ -725,7 +747,7 @@
           <!-- Especialidade 4: Aposentadorias -->
           <a href="aposentadorias/"
             data-open-benefit="aposentadorias"
-            class="fade-card transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
+            class="fade-card cartao-luz transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
           >
             <div>
               <div class="flex items-center justify-between gap-4 mb-5">
@@ -750,7 +772,7 @@
           <!-- Especialidade 5: Pensão por Morte -->
           <a href="pensao-por-morte/"
             data-open-benefit="pensao-por-morte"
-            class="fade-card transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
+            class="fade-card cartao-luz transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
           >
             <div>
               <div class="flex items-center justify-between gap-4 mb-5">
@@ -775,7 +797,7 @@
           <!-- Especialidade 6: Auxílio-Acidente -->
           <a href="auxilio-acidente/"
             data-open-benefit="auxilio-acidente"
-            class="fade-card transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
+            class="fade-card cartao-luz transition-[border-color,box-shadow] duration-200 group text-left bg-fundo hover:bg-white rounded-xl border border-slate-200/90 hover:border-ameixa/40 p-6 sm:p-7 shadow-card hover:shadow-cardHover flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ameixa"
           >
             <div>
               <div class="flex items-center justify-between gap-4 mb-5">
@@ -1061,7 +1083,7 @@
     </section>
 
     <!-- D2. SEÇÃO: COMPROMISSOS E DIFERENCIAIS (ÉTICA OAB - 3 PILARES) -->
-    <section id="diferenciais" class="py-14 sm:py-20 bg-fundo border-b border-slate-200/80">
+    <section id="diferenciais" class="py-14 sm:py-20 secao-ameixa-clara border-b border-slate-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <p class="text-sm font-semibold text-salviaEscura">Compromisso com o Segurado</p>
@@ -1072,7 +1094,7 @@
 
         <div class="mt-9 sm:mt-11 grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Pilar 1 -->
-          <article class="fade-card bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-card">
+          <article class="fade-card cartao-luz bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-card">
             <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-200/70 flex items-center justify-center text-salvia mb-5">
               <i data-lucide="clock" class="w-5 h-5" role="img" aria-label="Ícone de atendimento"></i>
             </div>
@@ -1085,7 +1107,7 @@
           </article>
 
           <!-- Pilar 2 -->
-          <article class="fade-card bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-card">
+          <article class="fade-card cartao-luz bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-card">
             <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-200/70 flex items-center justify-center text-salvia mb-5">
               <i data-lucide="user-check" class="w-5 h-5" role="img" aria-label="Ícone de atendimento direto com o advogado"></i>
             </div>
@@ -1098,7 +1120,7 @@
           </article>
 
           <!-- Pilar 3 -->
-          <article class="fade-card bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-card">
+          <article class="fade-card cartao-luz bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-card">
             <div class="w-11 h-11 rounded-lg bg-amber-50 border border-amber-200/70 flex items-center justify-center text-salvia mb-5">
               <i data-lucide="shield-check" class="w-5 h-5" role="img" aria-label="Ícone de atendimento 100% digital e seguro"></i>
             </div>
@@ -2653,5 +2675,9 @@
       window.addEventListener('load', initIcons);
     })();
   </script>
+  <button type="button" id="voltar-topo" class="voltar-topo" aria-label="Voltar ao topo">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <script type="module" src="/src/efeitos.js"></script>
 </body>
 </html>
