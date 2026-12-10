@@ -417,6 +417,7 @@
                 <a href="aposentadorias/">Aposentadorias</a>
                 <a href="pensao-por-morte/">Pensão por morte</a>
                 <a href="auxilio-acidente/">Auxílio-acidente</a>
+                <a href="aposentadoria-por-invalidez/">Aposentadoria por invalidez</a>
                 <hr class="my-1.5 border-slate-200">
                 <a href="#documentos">Checklist de documentos</a>
                 <a href="#prazo">Prazo do salário-maternidade</a>
@@ -512,6 +513,7 @@
         <a href="aposentadorias/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Aposentadorias</a>
         <a href="pensao-por-morte/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Pensão por morte</a>
         <a href="auxilio-acidente/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Auxílio-acidente</a>
+        <a href="aposentadoria-por-invalidez/" class="py-2 px-2 rounded-lg hover:bg-slate-100">Aposentadoria por invalidez</a>
         <a href="#documentos" class="py-2 px-2 rounded-lg hover:bg-slate-100">Checklist de documentos</a>
       </div>
     </nav>
@@ -889,6 +891,7 @@
           <button type="button" role="tab" id="aba-aposentadorias" data-checklist="aposentadorias" aria-controls="painel-aposentadorias" aria-selected="false" tabindex="-1" class="checklist-aba inline-flex items-center justify-center rounded-full border border-slate-200 bg-white text-ameixa text-sm font-semibold px-4 py-2.5 min-h-[44px] transition-colors hover:border-ameixa/40 aria-selected:bg-ameixa aria-selected:text-white aria-selected:border-ameixa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Aposentadorias</button>
           <button type="button" role="tab" id="aba-pensao-por-morte" data-checklist="pensao-por-morte" aria-controls="painel-pensao-por-morte" aria-selected="false" tabindex="-1" class="checklist-aba inline-flex items-center justify-center rounded-full border border-slate-200 bg-white text-ameixa text-sm font-semibold px-4 py-2.5 min-h-[44px] transition-colors hover:border-ameixa/40 aria-selected:bg-ameixa aria-selected:text-white aria-selected:border-ameixa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Pensão por Morte</button>
           <button type="button" role="tab" id="aba-auxilio-acidente" data-checklist="auxilio-acidente" aria-controls="painel-auxilio-acidente" aria-selected="false" tabindex="-1" class="checklist-aba inline-flex items-center justify-center rounded-full border border-slate-200 bg-white text-ameixa text-sm font-semibold px-4 py-2.5 min-h-[44px] transition-colors hover:border-ameixa/40 aria-selected:bg-ameixa aria-selected:text-white aria-selected:border-ameixa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Auxílio-Acidente</button>
+          <button type="button" role="tab" id="aba-aposentadoria-por-invalidez" data-checklist="aposentadoria-por-invalidez" aria-controls="painel-aposentadoria-por-invalidez" aria-selected="false" tabindex="-1" class="checklist-aba inline-flex items-center justify-center rounded-full border border-slate-200 bg-white text-ameixa text-sm font-semibold px-4 py-2.5 min-h-[44px] transition-colors hover:border-ameixa/40 aria-selected:bg-ameixa aria-selected:text-white aria-selected:border-ameixa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salvia">Aposentadoria por Invalidez</button>
         </div>
         <div class="mt-6 rounded-2xl bg-white p-5 sm:p-8 shadow-card">
           <div id="painel-salario-maternidade" role="tabpanel" aria-labelledby="aba-salario-maternidade" data-painel="salario-maternidade" data-nome="Salário-maternidade">
@@ -993,6 +996,24 @@
               <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="auxilio-acidente-1" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Documentos do acidente (atendimento no hospital, boletim de ocorrência ou CAT, se foi acidente de trabalho)</span></label></li>
               <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="auxilio-acidente-2" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Carteira de trabalho ou comprovantes de contribuição</span></label></li>
               <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="auxilio-acidente-3" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Comprovante do auxílio-doença, se recebeu</span></label></li>
+            </ul>
+          </div>
+          <div id="painel-aposentadoria-por-invalidez" role="tabpanel" aria-labelledby="aba-aposentadoria-por-invalidez" data-painel="aposentadoria-por-invalidez" data-nome="Aposentadoria por invalidez" hidden>
+            <h3 class="font-serif text-xl text-ameixa">Para todos os benefícios</h3>
+            <ul class="mt-3 space-y-3 text-texto">
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="comum-0" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Documento com foto (RG ou CNH)</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="comum-1" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>CPF</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="comum-2" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Comprovante de residência</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="comum-3" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>CNIS (extrato do Meu INSS) ou a senha do Meu INSS</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="comum-4" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Carta de indeferimento do INSS, se o pedido já foi negado</span></label></li>
+            </ul>
+            <h3 class="mt-7 font-serif text-xl text-ameixa">Aposentadoria por invalidez</h3>
+            <ul class="mt-3 space-y-3 text-texto">
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="aposentadoria-por-invalidez-0" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Laudos médicos recentes com CID, descrevendo a incapacidade</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="aposentadoria-por-invalidez-1" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Exames, receitas e relatórios médicos que mostrem a evolução da doença</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="aposentadoria-por-invalidez-2" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Carteira de trabalho ou comprovantes de contribuição</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="aposentadoria-por-invalidez-3" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>Comprovante do auxílio-doença, se recebeu</span></label></li>
+              <li><label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-doc="aposentadoria-por-invalidez-4" class="mt-0.5 w-5 h-5 shrink-0 accent-[#6E8B74] cursor-pointer"><span>CAT ou documentos do acidente, se a incapacidade veio de acidente</span></label></li>
             </ul>
           </div>
           <p class="mt-7 font-semibold text-ameixa" aria-live="polite">Você já tem <span class="checklist-marcados">0</span> de <span class="checklist-total">10</span> documentos.</p>
@@ -2164,6 +2185,45 @@
             {
               title: 'Pedido Após Alta do Auxílio-Doença',
               desc: 'Mesmo quem já voltou a trabalhar há meses ou anos após receber auxílio-doença pode passar por análise para verificar se há direito ao auxílio-acidente.'
+            }
+          ]
+        },
+        'aposentadoria-por-invalidez': {
+          shortName: 'Aposentadoria por invalidez',
+          eyebrow: 'Benefício previdenciário · Incapacidade permanente',
+          title: 'Aposentadoria por Invalidez (Incapacidade Permanente)',
+          subtitle: 'Benefício mensal para o segurado do INSS que, por doença ou acidente, ficou sem condições de voltar a trabalhar em qualquer atividade.',
+          whatIs: [
+            'A aposentadoria por invalidez, hoje chamada de aposentadoria por incapacidade permanente, é paga pelo INSS ao segurado que a perícia médica considera incapaz de trabalhar e sem possibilidade de reabilitação para outra atividade que garanta o seu sustento. Muitas vezes, ela vem depois de um período recebendo auxílio-doença.',
+            'Para o pedido dar certo, a documentação médica é decisiva: laudos com CID, exames, receitas e relatórios que mostrem a gravidade e a evolução da doença. Quando o INSS nega ou corta o benefício na perícia, é possível recorrer ou buscar a Justiça, onde a incapacidade é avaliada por um perito nomeado pelo juiz.'
+          ],
+          highlights: [
+            { label: 'Quem avalia', value: 'Perícia médica do INSS', detail: 'A incapacidade é comprovada com laudos, exames e relatórios médicos.' },
+            { label: 'Carência', value: '12 contribuições', detail: 'Dispensada em caso de acidente, doença do trabalho e doenças graves previstas em lei.' },
+            { label: 'Ajuda de outra pessoa', value: 'Acréscimo de 25%', detail: 'Para quem precisa da assistência permanente de outra pessoa no dia a dia.' },
+            { label: 'Valor', value: 'Depende do caso', detail: 'O cálculo mudou com a Reforma de 2019 e é diferente quando a causa é acidente de trabalho.' }
+          ],
+          reqHeading: 'Quais são os requisitos da aposentadoria por invalidez?',
+          requirements: [
+            {
+              title: 'Incapacidade Total e Permanente',
+              desc: 'Doença ou lesão que impede o trabalho de forma definitiva, sem possibilidade de reabilitação para outra atividade, comprovada na perícia médica.'
+            },
+            {
+              title: 'Qualidade de Segurado',
+              desc: 'Estar contribuindo para o INSS, ou dentro do período de graça, quando a incapacidade começou.'
+            },
+            {
+              title: 'Carência de 12 Contribuições ou Isenção',
+              desc: 'São exigidas 12 contribuições mensais, exceto em acidente de qualquer natureza, doença profissional ou do trabalho e doenças graves previstas em lei, como câncer, cardiopatia grave e Parkinson.'
+            },
+            {
+              title: 'Doença Anterior ao INSS',
+              desc: 'Se a doença já existia antes de começar a contribuir, o direito depende de comprovar que a incapacidade veio do agravamento da doença.'
+            },
+            {
+              title: 'Benefício Negado ou Cortado',
+              desc: 'Quando a perícia nega o pedido ou o INSS cancela a aposentadoria, é possível recorrer ou buscar a Justiça, com nova avaliação por perito nomeado pelo juiz.'
             }
           ]
         }

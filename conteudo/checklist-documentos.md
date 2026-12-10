@@ -47,6 +47,13 @@ Aprovado pelo Dr. Weliton em 02/12/2026. A verificação confere se cada item es
 - Carteira de trabalho ou comprovantes de contribuição
 - Comprovante do auxílio-doença, se recebeu
 
+## Aposentadoria por invalidez
+- Laudos médicos recentes com CID, descrevendo a incapacidade
+- Exames, receitas e relatórios médicos que mostrem a evolução da doença
+- Carteira de trabalho ou comprovantes de contribuição
+- Comprovante do auxílio-doença, se recebeu
+- CAT ou documentos do acidente, se a incapacidade veio de acidente
+
 ## Textos da ferramenta
 - Título: Checklist de documentos
 - Subtítulo: Escolha o benefício e veja o que separar. Marque o que você já tem.

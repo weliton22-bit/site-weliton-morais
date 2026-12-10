@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {WHATSAPP, esc, pagina} from './pagina-base.mjs';
 
-export const SLUGS = ['bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente'];
+export const SLUGS = ['bpc-loas', 'auxilio-doenca', 'aposentadorias', 'pensao-por-morte', 'auxilio-acidente', 'aposentadoria-por-invalidez'];
 
 /** Le o objeto BENEFITS_DATA que esta dentro do JavaScript do index.html. */
 export function lerBeneficios(indexHtml) {

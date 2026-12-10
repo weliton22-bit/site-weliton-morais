@@ -16,6 +16,7 @@ const BENEFICIOS = [
   {slug: 'aposentadorias', aba: 'Aposentadorias', secao: 'Aposentadorias'},
   {slug: 'pensao-por-morte', aba: 'Pensão por Morte', secao: 'Pensão por morte'},
   {slug: 'auxilio-acidente', aba: 'Auxílio-Acidente', secao: 'Auxílio-acidente'},
+  {slug: 'aposentadoria-por-invalidez', aba: 'Aposentadoria por Invalidez', secao: 'Aposentadoria por invalidez'},
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
