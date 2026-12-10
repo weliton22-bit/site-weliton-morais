@@ -1,0 +1,23 @@
+{
+  "_sobre": "Textos da página inicial aprovados pelo Dr. Weliton em 10/12/2026. A verificação confere cada um na página.",
+  "titulo": "Advogado previdenciário online para o seu benefício do INSS",
+  "comoFuncionaTitulo": "Como funciona o atendimento com advogado previdenciário online",
+  "comoFuncionaTexto": "Todo o atendimento é feito pelo WhatsApp, sem você precisar sair de casa. Você me conta a sua situação, envia os documentos por foto ou PDF e eu analiso o seu CNIS, o extrato das suas contribuições no INSS, para ver quais requisitos você já cumpre. Depois, explico com franqueza o que é possível no seu caso: fazer o pedido no INSS, recorrer de uma negativa ou entrar na Justiça. Atendo segurados de todo o Brasil; o escritório fica em Altamira do Maranhão (MA), e a distância não muda nada, porque hoje o processo previdenciário é quase todo digital.",
+  "quandoTitulo": "Quando procurar um advogado previdenciário",
+  "quandoAbertura": "Nem todo pedido ao INSS precisa de advogado. Mas vale conversar antes quando:",
+  "quandoItens": [
+    "o INSS negou o seu benefício ou cortou o pagamento;",
+    "o pedido está parado há meses, sem resposta;",
+    "você tem tempo de trabalho rural (na roça), períodos sem carteira assinada ou contribuições como autônomo ou MEI;",
+    "trabalhou exposto a barulho, produtos químicos ou outros agentes nocivos (aposentadoria especial);",
+    "precisa comprovar uma doença ou deficiência na perícia médica: auxílio-doença, aposentadoria por invalidez (hoje chamada de aposentadoria por incapacidade permanente) ou BPC/LOAS;",
+    "quer saber quanto tempo falta para se aposentar e qual regra é melhor para você;",
+    "perdeu alguém da família e precisa pedir pensão por morte, principalmente se havia união estável."
+  ],
+  "quandoFecho": "Um pedido bem feito desde o início evita negativas e atrasos. Na conversa inicial eu digo se o seu caso é simples ou se precisa de acompanhamento.",
+  "perguntas": [
+    ["Advogado previdenciário online é confiável?", "Sim, desde que você confira a inscrição na OAB. O meu número é OAB/MA 29.012, e você pode confirmar no Cadastro Nacional dos Advogados, no site da OAB. No atendimento online, quem conversa com você é o próprio advogado, do primeiro contato ao fim do processo."],
+    ["Preciso de advogado para pedir benefício no INSS?", "Não é obrigatório: você pode pedir sozinho pelo aplicativo Meu INSS. O advogado ajuda principalmente quando o caso tem detalhes, como períodos rurais, contribuições em atraso, doença que precisa ser comprovada na perícia ou um pedido que já foi negado. Nesses casos, um erro no pedido pode atrasar ou impedir o benefício."],
+    ["Qual a diferença entre auxílio-doença e aposentadoria por invalidez?", "O auxílio-doença, hoje chamado de auxílio por incapacidade temporária, é pago enquanto a pessoa está temporariamente sem condições de trabalhar. A aposentadoria por invalidez, hoje chamada de aposentadoria por incapacidade permanente, é para quem não tem condições de voltar a trabalhar em nenhuma atividade. Nos dois casos, a perícia médica do INSS avalia a incapacidade."]
+  ]
+}
