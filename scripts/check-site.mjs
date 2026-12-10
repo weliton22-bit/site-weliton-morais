@@ -247,6 +247,19 @@ function paginasHtml(dir, rel = '') {
   return out;
 }
 const attr = (h, re) => ((h.match(re) || [])[1] || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+// Textos aprovados da pagina inicial (conteudo/textos-home-seo.json): H1, Como funciona, Quando procurar, 3 perguntas
+if (html.institucional) {
+  const tx = JSON.parse(ler('conteudo/textos-home-seo.json'));
+  const h = html.institucional;
+  const t = texto(h);
+  const h1 = texto((h.match(/<main id="view-home"[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '').trim();
+  ok(h1 === norm(tx.titulo), `home: titulo principal (h1) deve ser "${tx.titulo}" (veio "${h1}")`);
+  const frases = [tx.comoFuncionaTitulo, tx.comoFuncionaTexto, tx.quandoTitulo, tx.quandoAbertura, ...tx.quandoItens, tx.quandoFecho, ...tx.perguntas.flat()];
+  for (const f of frases) ok(t.includes(norm(f)), `home: texto aprovado ausente: "${f.slice(0, 60)}"`);
+  const faq = ldjson(h, 'institucional').find((d) => d['@type'] === 'FAQPage');
+  for (const [p] of tx.perguntas) ok(faq && faq.mainEntity.some((q) => q.name === p), `home: pergunta "${p}" fora do FAQPage`);
+}
+
 // Ficha de identificacao para o Google (dados estruturados) na pagina inicial: liga o nome do advogado,
 // o escritorio, o site e o Instagram como a mesma pessoa/entidade
 if (html.institucional) {
