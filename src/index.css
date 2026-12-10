@@ -86,3 +86,120 @@
 @media (min-width: 768px) {
   .linha-etapas::before { left: 20px; right: 20px; top: 19px; bottom: auto; width: auto; height: 2px; }
 }
+
+/* ===================== Visual do institucional (efeitos sutis, desligam com "reduzir movimento") ===================== */
+
+/* Topo escuro em ameixa, com uma luz suave que segue o mouse (só no computador) */
+.hero-escuro {
+  color: #fff;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(110, 139, 116, 0.38), transparent 62%),
+    radial-gradient(700px 480px at -10% 110%, rgba(156, 108, 144, 0.30), transparent 60%),
+    linear-gradient(160deg, #3A1C36 0%, #4A2545 52%, #2C1529 100%);
+}
+.hero-luz {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.10), transparent 62%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-escuro:hover .hero-luz { opacity: 1; }
+}
+.hero-escuro .arco-foto { border-color: rgba(255, 255, 255, 0.92); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55); }
+
+/* Seções com cor, alternando com o branco-gelo */
+.secao-salvia { background: #EEF3EF; }
+.secao-ameixa-clara { background: #F5EEF3; }
+
+/* Menu preso no topo: encolhe ao rolar e fica com vidro fosco */
+.cabecalho {
+  background: rgba(247, 246, 244, 0.94);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  backdrop-filter: saturate(160%) blur(10px);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.cabecalho-linha { transition: height 0.25s ease; }
+.cabecalho.rolado { background: rgba(247, 246, 244, 0.76); box-shadow: 0 8px 26px -14px rgba(42, 30, 40, 0.38); }
+.cabecalho.rolado .cabecalho-linha { height: 58px; }
+
+/* Menu suspenso "Benefícios" */
+.menu-lista a { display: block; padding: 0.55rem 0.75rem; border-radius: 0.6rem; color: #2A1E28; font-weight: 500; }
+.menu-lista a:hover, .menu-lista a:focus-visible { background: #F5EEF3; color: #4A2545; outline: none; }
+[data-menu] [aria-expanded="true"] .seta-menu { transform: rotate(180deg); }
+.seta-menu { transition: transform 0.2s ease; }
+
+/* Cartões: borda que acende onde está o mouse + leve elevação (só no computador) */
+.cartao-luz { position: relative; isolation: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .cartao-luz { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .cartao-luz::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 139, 116, 1), rgba(74, 37, 69, 0.45) 45%, transparent 72%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cartao-luz::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 139, 116, 0.12), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .cartao-luz:hover::before, .cartao-luz:hover::after { opacity: 1; }
+  .cartao-luz:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -18px rgba(74, 37, 69, 0.40); }
+}
+
+/* Resposta ao toque (celular): botões e cartões "afundam" levemente */
+.cta-whatsapp:active, .cartao-luz:active, [data-open-benefit]:active { transform: scale(0.98); }
+
+/* Seções aparecem subindo, uma vez só (o texto já está no código; só o JavaScript esconde antes de animar) */
+html.js-revelar .revelar { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+html.js-revelar .revelar.visivel { opacity: 1; transform: none; }
+
+/* Botão de voltar ao topo (à esquerda, para não brigar com o WhatsApp) */
+.voltar-topo {
+  position: fixed;
+  left: 16px;
+  bottom: 96px;
+  z-index: 35;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #4A2545;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px -10px rgba(42, 30, 40, 0.55);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+.voltar-topo.visivel { opacity: 1; transform: none; pointer-events: auto; }
+.voltar-topo:hover { background: #5C3157; }
+.voltar-topo:focus-visible { outline: 3px solid #6E8B74; outline-offset: 3px; }
+@media (min-width: 768px) { .voltar-topo { bottom: 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-luz, .cartao-luz, .cartao-luz::before, .cartao-luz::after, .cabecalho, .cabecalho-linha, .voltar-topo, .seta-menu { transition: none !important; }
+  .cartao-luz:hover { transform: none; }
+  html.js-revelar .revelar { opacity: 1; transform: none; }
+}
